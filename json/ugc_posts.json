@@ -1,0 +1,193 @@
+[
+  {
+    "id": "ugc_s01",
+    "user_id": "usr_c05",
+    "locality_id": "loc_hsr_s2",
+    "media_type": "photo",
+    "media_url": "https://images.unsplash.com/photo-1562273138-f46be4ebdf33?w=800&q=75&auto=format&fit=crop",
+    "caption": "Walked through the 14th Cross puddles this morning — RainGrip kept my feet dry and steady. Monsoon sorted. 🌧️",
+    "tagged_product_ids": [
+      "prd_raingrip"
+    ],
+    "tagged_vendor_ids": [
+      "ven_foot"
+    ],
+    "order_id": "ord_s21",
+    "is_verified_purchase": true,
+    "show_author_name": true,
+    "moderation_status": "visible",
+    "is_demo": true,
+    "created_at": "2026-12-18T13:48:43.680Z",
+    "updated_at": "2026-12-18T13:48:43.680Z"
+  },
+  {
+    "id": "ugc_s02",
+    "user_id": "usr_c02",
+    "locality_id": "loc_hsr_s2",
+    "media_type": "photo",
+    "media_url": "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=800&q=75&auto=format&fit=crop",
+    "caption": "Saturday cold brew run with the building gang. Urban Brew's bottle lasted us the whole match.",
+    "tagged_product_ids": [
+      "prd_coldbrew"
+    ],
+    "tagged_vendor_ids": [
+      "ven_brew"
+    ],
+    "order_id": "ord_s01",
+    "is_verified_purchase": true,
+    "show_author_name": true,
+    "moderation_status": "visible",
+    "is_demo": true,
+    "created_at": "2026-12-18T15:48:43.680Z",
+    "updated_at": "2026-12-18T15:48:43.680Z"
+  },
+  {
+    "id": "ugc_s03",
+    "user_id": "usr_c03",
+    "locality_id": "loc_hsr_s2",
+    "media_type": "photo",
+    "media_url": "https://images.unsplash.com/photo-1610832958506-aa56368176cf?w=800&q=75&auto=format&fit=crop",
+    "caption": "This week's GreenNest fruit box. Everything ripe on arrival — the papaya was unreal.",
+    "tagged_product_ids": [
+      "prd_fruitbox"
+    ],
+    "tagged_vendor_ids": [
+      "ven_green"
+    ],
+    "order_id": "ord_s12",
+    "is_verified_purchase": true,
+    "show_author_name": true,
+    "moderation_status": "visible",
+    "is_demo": true,
+    "created_at": "2026-12-18T19:48:43.680Z",
+    "updated_at": "2026-12-18T19:48:43.680Z"
+  },
+  {
+    "id": "ugc_s04",
+    "user_id": "usr_c06",
+    "locality_id": "loc_hsr_s2",
+    "media_type": "photo",
+    "media_url": "https://images.unsplash.com/photo-1606220588913-b3aacb4d2f46?w=800&q=75&auto=format&fit=crop",
+    "caption": "PocketPods survived a full downpour on my cycle commute down 27th Main.",
+    "tagged_product_ids": [
+      "prd_earbuds"
+    ],
+    "tagged_vendor_ids": [
+      "ven_tech"
+    ],
+    "order_id": "ord_s15",
+    "is_verified_purchase": true,
+    "show_author_name": true,
+    "moderation_status": "visible",
+    "is_demo": true,
+    "created_at": "2026-12-18T01:48:43.680Z",
+    "updated_at": "2026-12-18T01:48:43.680Z"
+  },
+  {
+    "id": "ugc_s05",
+    "user_id": "usr_c09",
+    "locality_id": "loc_hsr_s2",
+    "media_type": "video",
+    "media_url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
+    "caption": "Jasmine season on the balcony 🌼 — Namma Home Store's candle smells exactly like this. (Demo clip: CC0 sample video)",
+    "tagged_product_ids": [
+      "prd_candle"
+    ],
+    "tagged_vendor_ids": [
+      "ven_home"
+    ],
+    "order_id": null,
+    "is_verified_purchase": false,
+    "show_author_name": true,
+    "moderation_status": "visible",
+    "is_demo": true,
+    "created_at": "2026-12-18T05:48:43.680Z",
+    "updated_at": "2026-12-18T05:48:43.680Z"
+  },
+  {
+    "id": "ugc_s06",
+    "user_id": "usr_c04",
+    "locality_id": "loc_hsr_s2",
+    "media_type": "photo",
+    "media_url": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800&q=75&auto=format&fit=crop",
+    "caption": "Sunday salad bowl with GreenNest veggies and a drizzle of their olive oil.",
+    "tagged_product_ids": [
+      "prd_vegbox",
+      "prd_oil"
+    ],
+    "tagged_vendor_ids": [
+      "ven_green"
+    ],
+    "order_id": "ord_s25",
+    "is_verified_purchase": true,
+    "show_author_name": false,
+    "moderation_status": "visible",
+    "is_demo": true,
+    "created_at": "2026-12-17T15:48:43.680Z",
+    "updated_at": "2026-12-17T15:48:43.680Z"
+  },
+  {
+    "id": "ugc_s07",
+    "user_id": "usr_c07",
+    "locality_id": "loc_hsr_s2",
+    "media_type": "photo",
+    "media_url": "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=800&q=75&auto=format&fit=crop",
+    "caption": "Finally nailed filter kaapi at home with the Chikmagalur blend. Decoction tip: let it drip for 15 min.",
+    "tagged_product_ids": [
+      "prd_beans"
+    ],
+    "tagged_vendor_ids": [
+      "ven_brew"
+    ],
+    "order_id": "ord_s09",
+    "is_verified_purchase": true,
+    "show_author_name": true,
+    "moderation_status": "visible",
+    "is_demo": true,
+    "created_at": "2026-12-18T09:48:43.680Z",
+    "updated_at": "2026-12-18T09:48:43.680Z"
+  },
+  {
+    "id": "ugc_s08",
+    "user_id": "usr_c10",
+    "locality_id": "loc_hsr_s2",
+    "media_type": "photo",
+    "media_url": "https://images.unsplash.com/photo-1563453392212-326f5e854473?w=800&q=75&auto=format&fit=crop",
+    "caption": "Monsoon mould check ✅ The citrus cleaner actually works on grout.",
+    "tagged_product_ids": [
+      "prd_spray"
+    ],
+    "tagged_vendor_ids": [
+      "ven_home"
+    ],
+    "order_id": "ord_s18",
+    "is_verified_purchase": true,
+    "show_author_name": true,
+    "moderation_status": "visible",
+    "is_demo": true,
+    "created_at": "2026-12-18T23:48:43.680Z",
+    "updated_at": "2026-12-18T23:48:43.680Z"
+  },
+  {
+    "id": "ugc_s09",
+    "user_id": "usr_c11",
+    "locality_id": "loc_hsr_s2",
+    "media_type": "photo",
+    "media_url": "https://images.unsplash.com/photo-1542838132-92c53300491e?w=800&q=75&auto=format&fit=crop",
+    "caption": "HSR Fresh Basket restocks by 7 am — milk and veggies before the school run.",
+    "tagged_product_ids": [
+      "prd_milk",
+      "prd_carrots"
+    ],
+    "tagged_vendor_ids": [
+      "ven_fresh"
+    ],
+    "order_id": "ord_s06",
+    "is_verified_purchase": true,
+    "show_author_name": true,
+    "moderation_status": "visible",
+    "is_demo": true,
+    "created_at": "2026-12-19T01:48:43.680Z",
+    "updated_at": "2026-12-19T01:48:43.680Z"
+  }
+]

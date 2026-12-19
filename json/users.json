@@ -1,0 +1,470 @@
+[
+  {
+    "id": "usr_admin",
+    "email": "admin@vipani.demo",
+    "name": "Vipani Admin (Demo)",
+    "role": "admin",
+    "locality_id": "loc_hsr_s2",
+    "avatar_url": null,
+    "interests": [],
+    "budget_band": null,
+    "privacy": {
+      "share_purchases_to_feed": false,
+      "show_name_on_posts": false,
+      "allow_people_like_me": false
+    },
+    "onboarding_complete": true,
+    "vendor_id": null,
+    "status": "active",
+    "is_demo": true,
+    "created_at": "2026-10-20T07:48:43.680Z",
+    "updated_at": "2026-11-19T07:48:43.680Z"
+  },
+  {
+    "id": "usr_v_fresh",
+    "email": "freshbasket@vipani.demo",
+    "name": "Lakshmi (HSR Fresh Basket)",
+    "role": "vendor",
+    "locality_id": "loc_hsr_s2",
+    "avatar_url": null,
+    "interests": [],
+    "budget_band": null,
+    "privacy": {
+      "share_purchases_to_feed": false,
+      "show_name_on_posts": false,
+      "allow_people_like_me": false
+    },
+    "onboarding_complete": true,
+    "vendor_id": "ven_fresh",
+    "status": "active",
+    "is_demo": true,
+    "created_at": "2026-10-20T07:48:43.680Z",
+    "updated_at": "2026-11-19T07:48:43.680Z"
+  },
+  {
+    "id": "usr_v_home",
+    "email": "nammahome@vipani.demo",
+    "name": "Suresh (Namma Home Store)",
+    "role": "vendor",
+    "locality_id": "loc_hsr_s2",
+    "avatar_url": null,
+    "interests": [],
+    "budget_band": null,
+    "privacy": {
+      "share_purchases_to_feed": false,
+      "show_name_on_posts": false,
+      "allow_people_like_me": false
+    },
+    "onboarding_complete": true,
+    "vendor_id": "ven_home",
+    "status": "active",
+    "is_demo": true,
+    "created_at": "2026-10-20T07:48:43.680Z",
+    "updated_at": "2026-11-19T07:48:43.680Z"
+  },
+  {
+    "id": "usr_v_foot",
+    "email": "footwear@vipani.demo",
+    "name": "Imran (HSR Footwear Studio)",
+    "role": "vendor",
+    "locality_id": "loc_hsr_s2",
+    "avatar_url": null,
+    "interests": [],
+    "budget_band": null,
+    "privacy": {
+      "share_purchases_to_feed": false,
+      "show_name_on_posts": false,
+      "allow_people_like_me": false
+    },
+    "onboarding_complete": true,
+    "vendor_id": "ven_foot",
+    "status": "active",
+    "is_demo": true,
+    "created_at": "2026-10-20T07:48:43.680Z",
+    "updated_at": "2026-11-19T07:48:43.680Z"
+  },
+  {
+    "id": "usr_v_brew",
+    "email": "urbanbrew@vipani.demo",
+    "name": "Kavya (Urban Brew Corner)",
+    "role": "vendor",
+    "locality_id": "loc_hsr_s2",
+    "avatar_url": null,
+    "interests": [],
+    "budget_band": null,
+    "privacy": {
+      "share_purchases_to_feed": false,
+      "show_name_on_posts": false,
+      "allow_people_like_me": false
+    },
+    "onboarding_complete": true,
+    "vendor_id": "ven_brew",
+    "status": "active",
+    "is_demo": true,
+    "created_at": "2026-10-20T07:48:43.680Z",
+    "updated_at": "2026-11-19T07:48:43.680Z"
+  },
+  {
+    "id": "usr_v_green",
+    "email": "greennest@vipani.demo",
+    "name": "Prakash (GreenNest Organics)",
+    "role": "vendor",
+    "locality_id": "loc_hsr_s2",
+    "avatar_url": null,
+    "interests": [],
+    "budget_band": null,
+    "privacy": {
+      "share_purchases_to_feed": false,
+      "show_name_on_posts": false,
+      "allow_people_like_me": false
+    },
+    "onboarding_complete": true,
+    "vendor_id": "ven_green",
+    "status": "active",
+    "is_demo": true,
+    "created_at": "2026-10-20T07:48:43.680Z",
+    "updated_at": "2026-11-19T07:48:43.680Z"
+  },
+  {
+    "id": "usr_v_tech",
+    "email": "techhub@vipani.demo",
+    "name": "Deepak (Sector Two Tech Hub)",
+    "role": "vendor",
+    "locality_id": "loc_hsr_s2",
+    "avatar_url": null,
+    "interests": [],
+    "budget_band": null,
+    "privacy": {
+      "share_purchases_to_feed": false,
+      "show_name_on_posts": false,
+      "allow_people_like_me": false
+    },
+    "onboarding_complete": true,
+    "vendor_id": "ven_tech",
+    "status": "active",
+    "is_demo": true,
+    "created_at": "2026-10-20T07:48:43.680Z",
+    "updated_at": "2026-11-19T07:48:43.680Z"
+  },
+  {
+    "id": "usr_v_stat",
+    "email": "stationery@vipani.demo",
+    "name": "Asha (Sector 2 Stationery Corner)",
+    "role": "vendor",
+    "locality_id": "loc_hsr_s2",
+    "avatar_url": null,
+    "interests": [],
+    "budget_band": null,
+    "privacy": {
+      "share_purchases_to_feed": false,
+      "show_name_on_posts": false,
+      "allow_people_like_me": false
+    },
+    "onboarding_complete": true,
+    "vendor_id": "ven_stat",
+    "status": "active",
+    "is_demo": true,
+    "created_at": "2026-12-18T11:48:43.680Z",
+    "updated_at": "2026-12-18T11:48:43.680Z"
+  },
+  {
+    "id": "usr_c01",
+    "email": "ananya@vipani.demo",
+    "name": "Ananya Rao",
+    "role": "customer",
+    "locality_id": "loc_hsr_s2",
+    "avatar_url": null,
+    "interests": [
+      "Footwear",
+      "Monsoon prep",
+      "Coffee & snacks"
+    ],
+    "budget_band": "mid",
+    "privacy": {
+      "share_purchases_to_feed": false,
+      "show_name_on_posts": true,
+      "allow_people_like_me": true
+    },
+    "onboarding_complete": true,
+    "vendor_id": null,
+    "status": "active",
+    "is_demo": true,
+    "created_at": "2026-10-20T07:48:43.680Z",
+    "updated_at": "2026-11-19T07:48:43.680Z"
+  },
+  {
+    "id": "usr_c02",
+    "email": "rahul@vipani.demo",
+    "name": "Rahul Menon",
+    "role": "customer",
+    "locality_id": "loc_hsr_s2",
+    "avatar_url": null,
+    "interests": [
+      "Coffee & snacks",
+      "Work from home",
+      "Gadgets"
+    ],
+    "budget_band": "mid",
+    "privacy": {
+      "share_purchases_to_feed": true,
+      "show_name_on_posts": true,
+      "allow_people_like_me": true
+    },
+    "onboarding_complete": true,
+    "vendor_id": null,
+    "status": "active",
+    "is_demo": true,
+    "created_at": "2026-10-20T07:48:43.680Z",
+    "updated_at": "2026-11-19T07:48:43.680Z"
+  },
+  {
+    "id": "usr_c03",
+    "email": "priya@vipani.demo",
+    "name": "Priya Nair",
+    "role": "customer",
+    "locality_id": "loc_hsr_s2",
+    "avatar_url": null,
+    "interests": [
+      "Organic living",
+      "Fresh groceries",
+      "Cooking"
+    ],
+    "budget_band": "premium",
+    "privacy": {
+      "share_purchases_to_feed": true,
+      "show_name_on_posts": true,
+      "allow_people_like_me": true
+    },
+    "onboarding_complete": true,
+    "vendor_id": null,
+    "status": "active",
+    "is_demo": true,
+    "created_at": "2026-10-20T07:48:43.680Z",
+    "updated_at": "2026-11-19T07:48:43.680Z"
+  },
+  {
+    "id": "usr_c04",
+    "email": "karthik@vipani.demo",
+    "name": "Karthik Shetty",
+    "role": "customer",
+    "locality_id": "loc_hsr_s2",
+    "avatar_url": null,
+    "interests": [
+      "Organic living",
+      "Fitness",
+      "Cooking"
+    ],
+    "budget_band": "mid",
+    "privacy": {
+      "share_purchases_to_feed": true,
+      "show_name_on_posts": false,
+      "allow_people_like_me": true
+    },
+    "onboarding_complete": true,
+    "vendor_id": null,
+    "status": "active",
+    "is_demo": true,
+    "created_at": "2026-10-20T07:48:43.680Z",
+    "updated_at": "2026-11-19T07:48:43.680Z"
+  },
+  {
+    "id": "usr_c05",
+    "email": "meera@vipani.demo",
+    "name": "Meera Iyer",
+    "role": "customer",
+    "locality_id": "loc_hsr_s2",
+    "avatar_url": null,
+    "interests": [
+      "Footwear",
+      "Monsoon prep",
+      "Home essentials"
+    ],
+    "budget_band": "mid",
+    "privacy": {
+      "share_purchases_to_feed": true,
+      "show_name_on_posts": true,
+      "allow_people_like_me": false
+    },
+    "onboarding_complete": true,
+    "vendor_id": null,
+    "status": "active",
+    "is_demo": true,
+    "created_at": "2026-10-20T07:48:43.680Z",
+    "updated_at": "2026-11-19T07:48:43.680Z"
+  },
+  {
+    "id": "usr_c06",
+    "email": "arjun@vipani.demo",
+    "name": "Arjun Reddy",
+    "role": "customer",
+    "locality_id": "loc_hsr_s2",
+    "avatar_url": null,
+    "interests": [
+      "Gadgets",
+      "Work from home",
+      "Fitness"
+    ],
+    "budget_band": "premium",
+    "privacy": {
+      "share_purchases_to_feed": true,
+      "show_name_on_posts": true,
+      "allow_people_like_me": true
+    },
+    "onboarding_complete": true,
+    "vendor_id": null,
+    "status": "active",
+    "is_demo": true,
+    "created_at": "2026-10-20T07:48:43.680Z",
+    "updated_at": "2026-11-19T07:48:43.680Z"
+  },
+  {
+    "id": "usr_c07",
+    "email": "sneha@vipani.demo",
+    "name": "Sneha Kulkarni",
+    "role": "customer",
+    "locality_id": "loc_hsr_s2",
+    "avatar_url": null,
+    "interests": [
+      "Coffee & snacks",
+      "Gifting",
+      "Home essentials"
+    ],
+    "budget_band": "mid",
+    "privacy": {
+      "share_purchases_to_feed": true,
+      "show_name_on_posts": true,
+      "allow_people_like_me": true
+    },
+    "onboarding_complete": true,
+    "vendor_id": null,
+    "status": "active",
+    "is_demo": true,
+    "created_at": "2026-10-20T07:48:43.680Z",
+    "updated_at": "2026-11-19T07:48:43.680Z"
+  },
+  {
+    "id": "usr_c08",
+    "email": "vikram@vipani.demo",
+    "name": "Vikram Gowda",
+    "role": "customer",
+    "locality_id": "loc_hsr_s2",
+    "avatar_url": null,
+    "interests": [
+      "Footwear",
+      "Fitness",
+      "Gadgets"
+    ],
+    "budget_band": "mid",
+    "privacy": {
+      "share_purchases_to_feed": true,
+      "show_name_on_posts": false,
+      "allow_people_like_me": true
+    },
+    "onboarding_complete": true,
+    "vendor_id": null,
+    "status": "active",
+    "is_demo": true,
+    "created_at": "2026-10-20T07:48:43.680Z",
+    "updated_at": "2026-11-19T07:48:43.680Z"
+  },
+  {
+    "id": "usr_c09",
+    "email": "divya@vipani.demo",
+    "name": "Divya Hegde",
+    "role": "customer",
+    "locality_id": "loc_hsr_s2",
+    "avatar_url": null,
+    "interests": [
+      "Home essentials",
+      "Gifting",
+      "Organic living"
+    ],
+    "budget_band": "premium",
+    "privacy": {
+      "share_purchases_to_feed": false,
+      "show_name_on_posts": true,
+      "allow_people_like_me": false
+    },
+    "onboarding_complete": true,
+    "vendor_id": null,
+    "status": "active",
+    "is_demo": true,
+    "created_at": "2026-10-20T07:48:43.680Z",
+    "updated_at": "2026-11-19T07:48:43.680Z"
+  },
+  {
+    "id": "usr_c10",
+    "email": "rohan@vipani.demo",
+    "name": "Rohan Das",
+    "role": "customer",
+    "locality_id": "loc_hsr_s2",
+    "avatar_url": null,
+    "interests": [
+      "Home essentials",
+      "Monsoon prep",
+      "Fresh groceries"
+    ],
+    "budget_band": "budget",
+    "privacy": {
+      "share_purchases_to_feed": true,
+      "show_name_on_posts": true,
+      "allow_people_like_me": true
+    },
+    "onboarding_complete": true,
+    "vendor_id": null,
+    "status": "active",
+    "is_demo": true,
+    "created_at": "2026-10-20T07:48:43.680Z",
+    "updated_at": "2026-11-19T07:48:43.680Z"
+  },
+  {
+    "id": "usr_c11",
+    "email": "fatima@vipani.demo",
+    "name": "Fatima Sheikh",
+    "role": "customer",
+    "locality_id": "loc_hsr_s2",
+    "avatar_url": null,
+    "interests": [
+      "Fresh groceries",
+      "Kids & family",
+      "Cooking"
+    ],
+    "budget_band": "budget",
+    "privacy": {
+      "share_purchases_to_feed": true,
+      "show_name_on_posts": true,
+      "allow_people_like_me": true
+    },
+    "onboarding_complete": true,
+    "vendor_id": null,
+    "status": "active",
+    "is_demo": true,
+    "created_at": "2026-10-20T07:48:43.680Z",
+    "updated_at": "2026-11-19T07:48:43.680Z"
+  },
+  {
+    "id": "usr_c12",
+    "email": "nikhil@vipani.demo",
+    "name": "Nikhil Bhat",
+    "role": "customer",
+    "locality_id": "loc_hsr_s2",
+    "avatar_url": null,
+    "interests": [
+      "Gadgets",
+      "Coffee & snacks",
+      "Work from home"
+    ],
+    "budget_band": "mid",
+    "privacy": {
+      "share_purchases_to_feed": true,
+      "show_name_on_posts": false,
+      "allow_people_like_me": true
+    },
+    "onboarding_complete": true,
+    "vendor_id": null,
+    "status": "active",
+    "is_demo": true,
+    "created_at": "2026-10-20T07:48:43.680Z",
+    "updated_at": "2026-11-19T07:48:43.680Z"
+  }
+]

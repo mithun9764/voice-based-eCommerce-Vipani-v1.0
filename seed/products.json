@@ -1,0 +1,628 @@
+[
+  {
+    "id": "prd_milk",
+    "vendor_id": "ven_fresh",
+    "locality_id": "loc_hsr_s2",
+    "name": "Farm Fresh Toned Milk",
+    "description": "Pasteurised toned milk from a Hosur dairy co-op, delivered chilled each morning.",
+    "category": "Grocery & Essentials",
+    "tags": [
+      "dairy",
+      "daily",
+      "fresh"
+    ],
+    "use_cases": [
+      "breakfast",
+      "kids"
+    ],
+    "price_inr": 62,
+    "mrp_inr": 64,
+    "stock": 80,
+    "unit": "1 L",
+    "image_url": "https://images.unsplash.com/photo-1550583724-b2692b85b150?w=800&q=75&auto=format&fit=crop",
+    "allow_auto_ads": true,
+    "is_visible": true,
+    "is_demo": true,
+    "created_at": "2026-10-20T06:30:00.000Z",
+    "updated_at": "2026-12-16T06:30:00.000Z"
+  },
+  {
+    "id": "prd_rice",
+    "vendor_id": "ven_fresh",
+    "locality_id": "loc_hsr_s2",
+    "name": "Sona Masoori Rice",
+    "description": "Aged, single-polished Sona Masoori — soft and light for everyday meals.",
+    "category": "Grocery & Essentials",
+    "tags": [
+      "staples",
+      "rice"
+    ],
+    "use_cases": [
+      "cooking",
+      "family"
+    ],
+    "price_inr": 429,
+    "mrp_inr": 475,
+    "stock": 40,
+    "unit": "5 kg",
+    "image_url": "https://images.unsplash.com/photo-1586201375761-83865001e31c?w=800&q=75&auto=format&fit=crop",
+    "allow_auto_ads": true,
+    "is_visible": true,
+    "is_demo": true,
+    "created_at": "2026-10-20T06:30:00.000Z",
+    "updated_at": "2026-12-16T06:30:00.000Z"
+  },
+  {
+    "id": "prd_apples",
+    "vendor_id": "ven_fresh",
+    "locality_id": "loc_hsr_s2",
+    "name": "Shimla Apples",
+    "description": "Crisp, sweet Himachal apples, hand-sorted.",
+    "category": "Grocery & Essentials",
+    "tags": [
+      "fruit",
+      "fresh"
+    ],
+    "use_cases": [
+      "snacking",
+      "kids"
+    ],
+    "price_inr": 189,
+    "mrp_inr": 210,
+    "stock": 35,
+    "unit": "1 kg",
+    "image_url": "https://images.unsplash.com/photo-1567306226416-28f0efdc88ce?w=800&q=75&auto=format&fit=crop",
+    "allow_auto_ads": true,
+    "is_visible": true,
+    "is_demo": true,
+    "created_at": "2026-10-20T06:30:00.000Z",
+    "updated_at": "2026-12-16T06:30:00.000Z"
+  },
+  {
+    "id": "prd_carrots",
+    "vendor_id": "ven_fresh",
+    "locality_id": "loc_hsr_s2",
+    "name": "Ooty Carrots",
+    "description": "Sweet hill-grown carrots, washed and ready to cook.",
+    "category": "Grocery & Essentials",
+    "tags": [
+      "vegetables",
+      "fresh"
+    ],
+    "use_cases": [
+      "cooking",
+      "salads"
+    ],
+    "price_inr": 38,
+    "mrp_inr": 45,
+    "stock": 50,
+    "unit": "500 g",
+    "image_url": "https://images.unsplash.com/photo-1589927986089-35812388d1f4?w=800&q=75&auto=format&fit=crop",
+    "allow_auto_ads": true,
+    "is_visible": true,
+    "is_demo": true,
+    "created_at": "2026-10-20T06:30:00.000Z",
+    "updated_at": "2026-12-16T06:30:00.000Z"
+  },
+  {
+    "id": "prd_spray",
+    "vendor_id": "ven_home",
+    "locality_id": "loc_hsr_s2",
+    "name": "Citrus Multi-Surface Cleaner",
+    "description": "Plant-based cleaner that cuts grease and keeps monsoon mould at bay on tiles and counters.",
+    "category": "Household",
+    "tags": [
+      "cleaning",
+      "monsoon"
+    ],
+    "use_cases": [
+      "cleaning",
+      "home"
+    ],
+    "price_inr": 149,
+    "mrp_inr": 175,
+    "stock": 30,
+    "unit": "500 ml",
+    "image_url": "https://images.unsplash.com/photo-1563453392212-326f5e854473?w=800&q=75&auto=format&fit=crop",
+    "allow_auto_ads": true,
+    "is_visible": true,
+    "is_demo": true,
+    "created_at": "2026-10-20T06:30:00.000Z",
+    "updated_at": "2026-12-16T06:30:00.000Z"
+  },
+  {
+    "id": "prd_candle",
+    "vendor_id": "ven_home",
+    "locality_id": "loc_hsr_s2",
+    "name": "Soy Wax Jasmine Candle",
+    "description": "Hand-poured soy wax candle with Mysuru jasmine notes. 35-hour burn.",
+    "category": "Household",
+    "tags": [
+      "gifting",
+      "decor"
+    ],
+    "use_cases": [
+      "gifting",
+      "relaxing"
+    ],
+    "price_inr": 349,
+    "mrp_inr": 399,
+    "stock": 18,
+    "unit": "200 g",
+    "image_url": "https://images.unsplash.com/photo-1602874801007-bd458bb1b8b6?w=800&q=75&auto=format&fit=crop",
+    "allow_auto_ads": true,
+    "is_visible": true,
+    "is_demo": true,
+    "created_at": "2026-10-20T06:30:00.000Z",
+    "updated_at": "2026-12-16T06:30:00.000Z"
+  },
+  {
+    "id": "prd_sofa",
+    "vendor_id": "ven_home",
+    "locality_id": "loc_hsr_s2",
+    "name": "Stretch Sofa Cover — Emerald",
+    "description": "Machine-washable stretch velvet cover for 3-seater sofas.",
+    "category": "Household",
+    "tags": [
+      "decor",
+      "home"
+    ],
+    "use_cases": [
+      "home makeover"
+    ],
+    "price_inr": 1299,
+    "mrp_inr": 1599,
+    "stock": 9,
+    "unit": "3-seater",
+    "image_url": "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=800&q=75&auto=format&fit=crop",
+    "allow_auto_ads": true,
+    "is_visible": true,
+    "is_demo": true,
+    "created_at": "2026-10-20T06:30:00.000Z",
+    "updated_at": "2026-12-16T06:30:00.000Z"
+  },
+  {
+    "id": "prd_bath",
+    "vendor_id": "ven_home",
+    "locality_id": "loc_hsr_s2",
+    "name": "Bamboo Bathroom Caddy Set",
+    "description": "Moisture-resistant bamboo organisers for compact bathrooms.",
+    "category": "Household",
+    "tags": [
+      "bathroom",
+      "organiser"
+    ],
+    "use_cases": [
+      "home"
+    ],
+    "price_inr": 699,
+    "mrp_inr": 849,
+    "stock": 12,
+    "unit": "set of 3",
+    "image_url": "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=800&q=75&auto=format&fit=crop",
+    "allow_auto_ads": true,
+    "is_visible": true,
+    "is_demo": true,
+    "created_at": "2026-10-20T06:30:00.000Z",
+    "updated_at": "2026-12-16T06:30:00.000Z"
+  },
+  {
+    "id": "prd_raingrip",
+    "vendor_id": "ven_foot",
+    "locality_id": "loc_hsr_s2",
+    "name": "RainGrip Waterproof Sandals",
+    "description": "Anti-skid, quick-dry sandals built for flooded Bengaluru streets. Cushioned footbed, adjustable straps.",
+    "category": "Footwear",
+    "tags": [
+      "monsoon",
+      "waterproof",
+      "sandals"
+    ],
+    "use_cases": [
+      "monsoon commute",
+      "daily wear"
+    ],
+    "price_inr": 999,
+    "mrp_inr": 1299,
+    "stock": 25,
+    "unit": "1 pair",
+    "image_url": "https://images.unsplash.com/photo-1562273138-f46be4ebdf33?w=800&q=75&auto=format&fit=crop",
+    "allow_auto_ads": true,
+    "is_visible": true,
+    "is_demo": true,
+    "created_at": "2026-10-20T06:30:00.000Z",
+    "updated_at": "2026-12-16T06:30:00.000Z"
+  },
+  {
+    "id": "prd_sneaker",
+    "vendor_id": "ven_foot",
+    "locality_id": "loc_hsr_s2",
+    "name": "CloudStep Everyday Sneakers",
+    "description": "Minimal white sneakers with a memory-foam insole.",
+    "category": "Footwear",
+    "tags": [
+      "sneakers",
+      "casual"
+    ],
+    "use_cases": [
+      "daily wear",
+      "office"
+    ],
+    "price_inr": 1799,
+    "mrp_inr": 2199,
+    "stock": 14,
+    "unit": "1 pair",
+    "image_url": "https://images.unsplash.com/photo-1603808033192-082d6919d3e1?w=800&q=75&auto=format&fit=crop",
+    "allow_auto_ads": true,
+    "is_visible": true,
+    "is_demo": true,
+    "created_at": "2026-10-20T06:30:00.000Z",
+    "updated_at": "2026-12-16T06:30:00.000Z"
+  },
+  {
+    "id": "prd_runner",
+    "vendor_id": "ven_foot",
+    "locality_id": "loc_hsr_s2",
+    "name": "TrailFlex Knit Running Shoes",
+    "description": "Breathable knit runners with responsive cushioning for Agara lake laps.",
+    "category": "Footwear",
+    "tags": [
+      "running",
+      "fitness",
+      "sneakers"
+    ],
+    "use_cases": [
+      "fitness",
+      "running"
+    ],
+    "price_inr": 2499,
+    "mrp_inr": 2999,
+    "stock": 10,
+    "unit": "1 pair",
+    "image_url": "https://images.unsplash.com/photo-1562183241-b937e95585b6?w=800&q=75&auto=format&fit=crop",
+    "allow_auto_ads": true,
+    "is_visible": true,
+    "is_demo": true,
+    "created_at": "2026-10-20T06:30:00.000Z",
+    "updated_at": "2026-12-16T06:30:00.000Z"
+  },
+  {
+    "id": "prd_lowtop",
+    "vendor_id": "ven_foot",
+    "locality_id": "loc_hsr_s2",
+    "name": "Maroon Canvas Low-tops",
+    "description": "Classic canvas low-tops with a vulcanised sole.",
+    "category": "Footwear",
+    "tags": [
+      "canvas",
+      "casual",
+      "sneakers"
+    ],
+    "use_cases": [
+      "daily wear",
+      "college"
+    ],
+    "price_inr": 1149,
+    "mrp_inr": 1399,
+    "stock": 16,
+    "unit": "1 pair",
+    "image_url": "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?w=800&q=75&auto=format&fit=crop",
+    "allow_auto_ads": true,
+    "is_visible": true,
+    "is_demo": true,
+    "created_at": "2026-10-20T06:30:00.000Z",
+    "updated_at": "2026-12-16T06:30:00.000Z"
+  },
+  {
+    "id": "prd_beans",
+    "vendor_id": "ven_brew",
+    "locality_id": "loc_hsr_s2",
+    "name": "Chikmagalur Filter Coffee Beans",
+    "description": "Medium-roast 80:20 coffee–chicory blend, ground fresh to order.",
+    "category": "Coffee & Snacks",
+    "tags": [
+      "coffee",
+      "filter coffee"
+    ],
+    "use_cases": [
+      "breakfast",
+      "work from home"
+    ],
+    "price_inr": 320,
+    "mrp_inr": 360,
+    "stock": 40,
+    "unit": "250 g",
+    "image_url": "https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=800&q=75&auto=format&fit=crop",
+    "allow_auto_ads": true,
+    "is_visible": true,
+    "is_demo": true,
+    "created_at": "2026-10-20T06:30:00.000Z",
+    "updated_at": "2026-12-16T06:30:00.000Z"
+  },
+  {
+    "id": "prd_coldbrew",
+    "vendor_id": "ven_brew",
+    "locality_id": "loc_hsr_s2",
+    "name": "Cold Brew Coffee Bottle",
+    "description": "16-hour steeped single-origin cold brew. Keeps 5 days refrigerated.",
+    "category": "Coffee & Snacks",
+    "tags": [
+      "coffee",
+      "cold brew"
+    ],
+    "use_cases": [
+      "work from home",
+      "summer"
+    ],
+    "price_inr": 180,
+    "mrp_inr": 200,
+    "stock": 30,
+    "unit": "300 ml",
+    "image_url": "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=800&q=75&auto=format&fit=crop",
+    "allow_auto_ads": true,
+    "is_visible": true,
+    "is_demo": true,
+    "created_at": "2026-10-20T06:30:00.000Z",
+    "updated_at": "2026-12-16T06:30:00.000Z"
+  },
+  {
+    "id": "prd_chai",
+    "vendor_id": "ven_brew",
+    "locality_id": "loc_hsr_s2",
+    "name": "Masala Chai & Butter Cookies Combo",
+    "description": "A flask of fresh masala chai with four butter cookies.",
+    "category": "Coffee & Snacks",
+    "tags": [
+      "chai",
+      "snacks"
+    ],
+    "use_cases": [
+      "evening snack"
+    ],
+    "price_inr": 140,
+    "mrp_inr": 160,
+    "stock": 25,
+    "unit": "combo",
+    "image_url": "https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=800&q=75&auto=format&fit=crop",
+    "allow_auto_ads": true,
+    "is_visible": true,
+    "is_demo": true,
+    "created_at": "2026-10-20T06:30:00.000Z",
+    "updated_at": "2026-12-16T06:30:00.000Z"
+  },
+  {
+    "id": "prd_cookies",
+    "vendor_id": "ven_brew",
+    "locality_id": "loc_hsr_s2",
+    "name": "Choco-chip Cookie Box",
+    "description": "Twelve chewy choco-chip cookies baked in-house every afternoon.",
+    "category": "Coffee & Snacks",
+    "tags": [
+      "cookies",
+      "snacks",
+      "gifting"
+    ],
+    "use_cases": [
+      "gifting",
+      "kids"
+    ],
+    "price_inr": 260,
+    "mrp_inr": 290,
+    "stock": 20,
+    "unit": "12 pcs",
+    "image_url": "https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=800&q=75&auto=format&fit=crop",
+    "allow_auto_ads": true,
+    "is_visible": true,
+    "is_demo": true,
+    "created_at": "2026-10-20T06:30:00.000Z",
+    "updated_at": "2026-12-16T06:30:00.000Z"
+  },
+  {
+    "id": "prd_oil",
+    "vendor_id": "ven_green",
+    "locality_id": "loc_hsr_s2",
+    "name": "Cold-pressed Olive Oil",
+    "description": "Extra-virgin, cold-pressed olive oil in UV-safe glass.",
+    "category": "Organic",
+    "tags": [
+      "organic",
+      "cooking oil"
+    ],
+    "use_cases": [
+      "cooking",
+      "salads"
+    ],
+    "price_inr": 549,
+    "mrp_inr": 649,
+    "stock": 15,
+    "unit": "500 ml",
+    "image_url": "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=800&q=75&auto=format&fit=crop",
+    "allow_auto_ads": true,
+    "is_visible": true,
+    "is_demo": true,
+    "created_at": "2026-10-20T06:30:00.000Z",
+    "updated_at": "2026-12-16T06:30:00.000Z"
+  },
+  {
+    "id": "prd_fruitbox",
+    "vendor_id": "ven_green",
+    "locality_id": "loc_hsr_s2",
+    "name": "Seasonal Organic Fruit Box",
+    "description": "Three kilos of seasonal certified-organic fruit, picked this week.",
+    "category": "Organic",
+    "tags": [
+      "organic",
+      "fruit"
+    ],
+    "use_cases": [
+      "family",
+      "snacking"
+    ],
+    "price_inr": 699,
+    "mrp_inr": 799,
+    "stock": 12,
+    "unit": "3 kg",
+    "image_url": "https://images.unsplash.com/photo-1610832958506-aa56368176cf?w=800&q=75&auto=format&fit=crop",
+    "allow_auto_ads": true,
+    "is_visible": true,
+    "is_demo": true,
+    "created_at": "2026-10-20T06:30:00.000Z",
+    "updated_at": "2026-12-16T06:30:00.000Z"
+  },
+  {
+    "id": "prd_vegbox",
+    "vendor_id": "ven_green",
+    "locality_id": "loc_hsr_s2",
+    "name": "Farm Veggie Box",
+    "description": "Mixed organic vegetables from farms near Hoskote.",
+    "category": "Organic",
+    "tags": [
+      "organic",
+      "vegetables"
+    ],
+    "use_cases": [
+      "cooking",
+      "family"
+    ],
+    "price_inr": 549,
+    "mrp_inr": 599,
+    "stock": 14,
+    "unit": "4 kg",
+    "image_url": "https://images.unsplash.com/photo-1610348725531-843dff563e2c?w=800&q=75&auto=format&fit=crop",
+    "allow_auto_ads": true,
+    "is_visible": true,
+    "is_demo": true,
+    "created_at": "2026-10-20T06:30:00.000Z",
+    "updated_at": "2026-12-16T06:30:00.000Z"
+  },
+  {
+    "id": "prd_sourdough",
+    "vendor_id": "ven_green",
+    "locality_id": "loc_hsr_s2",
+    "name": "Millet Sourdough Loaf",
+    "description": "Naturally leavened sourdough with ragi and jowar.",
+    "category": "Organic",
+    "tags": [
+      "organic",
+      "bread",
+      "millet"
+    ],
+    "use_cases": [
+      "breakfast"
+    ],
+    "price_inr": 220,
+    "mrp_inr": 240,
+    "stock": 10,
+    "unit": "450 g",
+    "image_url": "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=800&q=75&auto=format&fit=crop",
+    "allow_auto_ads": true,
+    "is_visible": true,
+    "is_demo": true,
+    "created_at": "2026-10-20T06:30:00.000Z",
+    "updated_at": "2026-12-16T06:30:00.000Z"
+  },
+  {
+    "id": "prd_headphones",
+    "vendor_id": "ven_tech",
+    "locality_id": "loc_hsr_s2",
+    "name": "StudioBeat Over-ear Headphones",
+    "description": "Closed-back headphones with 40-hour battery and a detachable mic.",
+    "category": "Electronics & Accessories",
+    "tags": [
+      "audio",
+      "work from home"
+    ],
+    "use_cases": [
+      "work from home",
+      "music"
+    ],
+    "price_inr": 2999,
+    "mrp_inr": 3999,
+    "stock": 8,
+    "unit": "1 unit",
+    "image_url": "https://images.unsplash.com/photo-1583394838336-acd977736f90?w=800&q=75&auto=format&fit=crop",
+    "allow_auto_ads": true,
+    "is_visible": true,
+    "is_demo": true,
+    "created_at": "2026-10-20T06:30:00.000Z",
+    "updated_at": "2026-12-16T06:30:00.000Z"
+  },
+  {
+    "id": "prd_earbuds",
+    "vendor_id": "ven_tech",
+    "locality_id": "loc_hsr_s2",
+    "name": "PocketPods Wireless Earbuds",
+    "description": "Compact ANC earbuds with 30-hour case battery and IPX4 rain resistance.",
+    "category": "Electronics & Accessories",
+    "tags": [
+      "audio",
+      "wireless",
+      "monsoon"
+    ],
+    "use_cases": [
+      "commute",
+      "fitness"
+    ],
+    "price_inr": 1499,
+    "mrp_inr": 1999,
+    "stock": 15,
+    "unit": "1 unit",
+    "image_url": "https://images.unsplash.com/photo-1606220588913-b3aacb4d2f46?w=800&q=75&auto=format&fit=crop",
+    "allow_auto_ads": true,
+    "is_visible": true,
+    "is_demo": true,
+    "created_at": "2026-10-20T06:30:00.000Z",
+    "updated_at": "2026-12-16T06:30:00.000Z"
+  },
+  {
+    "id": "prd_mouse",
+    "vendor_id": "ven_tech",
+    "locality_id": "loc_hsr_s2",
+    "name": "SilentClick Wireless Mouse",
+    "description": "Quiet-click ergonomic mouse with USB-C charging.",
+    "category": "Electronics & Accessories",
+    "tags": [
+      "work from home",
+      "accessories"
+    ],
+    "use_cases": [
+      "work from home"
+    ],
+    "price_inr": 699,
+    "mrp_inr": 899,
+    "stock": 20,
+    "unit": "1 unit",
+    "image_url": "https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=800&q=75&auto=format&fit=crop",
+    "allow_auto_ads": true,
+    "is_visible": true,
+    "is_demo": true,
+    "created_at": "2026-10-20T06:30:00.000Z",
+    "updated_at": "2026-12-16T06:30:00.000Z"
+  },
+  {
+    "id": "prd_charger",
+    "vendor_id": "ven_tech",
+    "locality_id": "loc_hsr_s2",
+    "name": "65W USB-C Fast Charger",
+    "description": "GaN charger for laptops and phones with a 1.5 m braided cable.",
+    "category": "Electronics & Accessories",
+    "tags": [
+      "charging",
+      "accessories"
+    ],
+    "use_cases": [
+      "work from home",
+      "travel"
+    ],
+    "price_inr": 1199,
+    "mrp_inr": 1499,
+    "stock": 18,
+    "unit": "1 unit",
+    "image_url": "https://images.unsplash.com/photo-1583863788434-e58a36330cf0?w=800&q=75&auto=format&fit=crop",
+    "allow_auto_ads": true,
+    "is_visible": true,
+    "is_demo": true,
+    "created_at": "2026-10-20T06:30:00.000Z",
+    "updated_at": "2026-12-16T06:30:00.000Z"
+  }
+]

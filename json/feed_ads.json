@@ -1,0 +1,188 @@
+[
+  {
+    "id": "ad_x077l8edyv35",
+    "locality_id": "loc_hsr_s2",
+    "product_id": "prd_coldbrew",
+    "vendor_id": "ven_brew",
+    "ad_type": "organic_purchase_proof",
+    "buyer_count_7d": 4,
+    "is_eligible": true,
+    "moderation_status": "active",
+    "moderation_note": null,
+    "qualified_impressions": 55,
+    "source_order_ids": [
+      "ord_s01",
+      "ord_s02",
+      "ord_s03",
+      "ord_s04",
+      "ord_s05"
+    ],
+    "impression_keys": [
+      "usr_c01:ad_x077l8edyv35:2026-12-18",
+      "usr_c02:ad_x077l8edyv35:2026-12-18",
+      "usr_c03:ad_x077l8edyv35:2026-12-18",
+      "usr_c04:ad_x077l8edyv35:2026-12-18",
+      "usr_c05:ad_x077l8edyv35:2026-12-18",
+      "usr_c06:ad_x077l8edyv35:2026-12-18",
+      "usr_c07:ad_x077l8edyv35:2026-12-18",
+      "usr_c08:ad_x077l8edyv35:2026-12-18",
+      "usr_c09:ad_x077l8edyv35:2026-12-18",
+      "usr_c01:ad_x077l8edyv35:2026-12-19"
+    ],
+    "created_at": "2026-12-19T07:48:43.680Z",
+    "updated_at": "2026-12-19T07:48:43.680Z"
+  },
+  {
+    "id": "ad_m1dj5xnxfbio",
+    "locality_id": "loc_hsr_s2",
+    "product_id": "prd_milk",
+    "vendor_id": "ven_fresh",
+    "ad_type": "organic_purchase_proof",
+    "buyer_count_7d": 3,
+    "is_eligible": true,
+    "moderation_status": "active",
+    "moderation_note": null,
+    "qualified_impressions": 43,
+    "source_order_ids": [
+      "ord_s06",
+      "ord_s07",
+      "ord_s08"
+    ],
+    "impression_keys": [
+      "usr_c01:ad_m1dj5xnxfbio:2026-12-18",
+      "usr_c02:ad_m1dj5xnxfbio:2026-12-18",
+      "usr_c03:ad_m1dj5xnxfbio:2026-12-18",
+      "usr_c04:ad_m1dj5xnxfbio:2026-12-18",
+      "usr_c05:ad_m1dj5xnxfbio:2026-12-18",
+      "usr_c06:ad_m1dj5xnxfbio:2026-12-18",
+      "usr_c07:ad_m1dj5xnxfbio:2026-12-18",
+      "usr_c01:ad_m1dj5xnxfbio:2026-12-19"
+    ],
+    "created_at": "2026-12-19T07:48:43.680Z",
+    "updated_at": "2026-12-19T07:48:43.680Z"
+  },
+  {
+    "id": "ad_qaesgwasi4hm",
+    "locality_id": "loc_hsr_s2",
+    "product_id": "prd_beans",
+    "vendor_id": "ven_brew",
+    "ad_type": "organic_purchase_proof",
+    "buyer_count_7d": 3,
+    "is_eligible": true,
+    "moderation_status": "active",
+    "moderation_note": null,
+    "qualified_impressions": 36,
+    "source_order_ids": [
+      "ord_s09",
+      "ord_s10",
+      "ord_s11"
+    ],
+    "impression_keys": [
+      "usr_c01:ad_qaesgwasi4hm:2026-12-18",
+      "usr_c02:ad_qaesgwasi4hm:2026-12-18",
+      "usr_c03:ad_qaesgwasi4hm:2026-12-18",
+      "usr_c04:ad_qaesgwasi4hm:2026-12-18",
+      "usr_c05:ad_qaesgwasi4hm:2026-12-18",
+      "usr_c06:ad_qaesgwasi4hm:2026-12-18"
+    ],
+    "created_at": "2026-12-19T07:48:43.680Z",
+    "updated_at": "2026-12-19T07:48:43.680Z"
+  },
+  {
+    "id": "ad_7ezkzpgfoi6a",
+    "locality_id": "loc_hsr_s2",
+    "product_id": "prd_fruitbox",
+    "vendor_id": "ven_green",
+    "ad_type": "organic_purchase_proof",
+    "buyer_count_7d": 3,
+    "is_eligible": true,
+    "moderation_status": "active",
+    "moderation_note": null,
+    "qualified_impressions": 36,
+    "source_order_ids": [
+      "ord_s12",
+      "ord_s13",
+      "ord_s14"
+    ],
+    "impression_keys": [
+      "usr_c01:ad_7ezkzpgfoi6a:2026-12-18",
+      "usr_c02:ad_7ezkzpgfoi6a:2026-12-18",
+      "usr_c03:ad_7ezkzpgfoi6a:2026-12-18",
+      "usr_c04:ad_7ezkzpgfoi6a:2026-12-18",
+      "usr_c05:ad_7ezkzpgfoi6a:2026-12-18",
+      "usr_c06:ad_7ezkzpgfoi6a:2026-12-18"
+    ],
+    "created_at": "2026-12-19T07:48:43.680Z",
+    "updated_at": "2026-12-19T07:48:43.680Z"
+  },
+  {
+    "id": "ad_u9zftau6knwk",
+    "locality_id": "loc_hsr_s2",
+    "product_id": "prd_earbuds",
+    "vendor_id": "ven_tech",
+    "ad_type": "organic_purchase_proof",
+    "buyer_count_7d": 3,
+    "is_eligible": true,
+    "moderation_status": "active",
+    "moderation_note": null,
+    "qualified_impressions": 30,
+    "source_order_ids": [
+      "ord_s15",
+      "ord_s16",
+      "ord_s17"
+    ],
+    "impression_keys": [
+      "usr_c01:ad_u9zftau6knwk:2026-12-18",
+      "usr_c02:ad_u9zftau6knwk:2026-12-18",
+      "usr_c03:ad_u9zftau6knwk:2026-12-18",
+      "usr_c04:ad_u9zftau6knwk:2026-12-18",
+      "usr_c05:ad_u9zftau6knwk:2026-12-18"
+    ],
+    "created_at": "2026-12-19T07:48:43.680Z",
+    "updated_at": "2026-12-19T07:48:43.680Z"
+  },
+  {
+    "id": "ad_xo3txmsxbsah",
+    "locality_id": "loc_hsr_s2",
+    "product_id": "prd_spray",
+    "vendor_id": "ven_home",
+    "ad_type": "organic_purchase_proof",
+    "buyer_count_7d": 3,
+    "is_eligible": true,
+    "moderation_status": "active",
+    "moderation_note": null,
+    "qualified_impressions": 24,
+    "source_order_ids": [
+      "ord_s18",
+      "ord_s19",
+      "ord_s20"
+    ],
+    "impression_keys": [
+      "usr_c01:ad_xo3txmsxbsah:2026-12-18",
+      "usr_c02:ad_xo3txmsxbsah:2026-12-18",
+      "usr_c03:ad_xo3txmsxbsah:2026-12-18",
+      "usr_c04:ad_xo3txmsxbsah:2026-12-18"
+    ],
+    "created_at": "2026-12-19T07:48:43.680Z",
+    "updated_at": "2026-12-19T07:48:43.680Z"
+  },
+  {
+    "id": "ad_097edhjermfa",
+    "locality_id": "loc_hsr_s2",
+    "product_id": "prd_raingrip",
+    "vendor_id": "ven_foot",
+    "ad_type": "organic_purchase_proof",
+    "buyer_count_7d": 2,
+    "is_eligible": false,
+    "moderation_status": "active",
+    "moderation_note": null,
+    "qualified_impressions": 0,
+    "source_order_ids": [
+      "ord_s21",
+      "ord_s22"
+    ],
+    "impression_keys": [],
+    "created_at": "2026-12-19T07:48:43.680Z",
+    "updated_at": "2026-12-19T07:48:43.680Z"
+  }
+]

@@ -1,0 +1,229 @@
+[
+  {
+    "id": "ven_fresh",
+    "owner_user_id": "usr_v_fresh",
+    "name": "HSR Fresh Basket",
+    "category": "Grocery & Essentials",
+    "description": "Daily groceries, dairy and fresh produce, restocked every morning by 7 am. (Demo business)",
+    "contact_phone": "+91 98450 10001",
+    "contact_email": "fresh@vipani.demo",
+    "address": "14th Cross, Sector 2, HSR Layout",
+    "locality_id": "loc_hsr_s2",
+    "opening_hours": {
+      "open": "06:30",
+      "close": "22:00",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "image_url": "https://images.unsplash.com/photo-1542838132-92c53300491e?w=800&q=75&auto=format&fit=crop",
+    "auto_ads_enabled": true,
+    "ad_spend_saved_inr": 4.3,
+    "approval_status": "approved",
+    "rejection_reason": null,
+    "is_visible": true,
+    "is_demo": true,
+    "created_at": "2026-09-20T07:48:43.680Z",
+    "updated_at": "2026-12-19T08:06:30.292Z"
+  },
+  {
+    "id": "ven_home",
+    "owner_user_id": "usr_v_home",
+    "name": "Namma Home Store",
+    "category": "Household",
+    "description": "Cleaning supplies, home decor and everyday household needs. (Demo business)",
+    "contact_phone": "+91 98450 10002",
+    "contact_email": "home@vipani.demo",
+    "address": "27th Main, Sector 2, HSR Layout",
+    "locality_id": "loc_hsr_s2",
+    "opening_hours": {
+      "open": "09:30",
+      "close": "21:00",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "image_url": "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=800&q=75&auto=format&fit=crop",
+    "auto_ads_enabled": true,
+    "ad_spend_saved_inr": 2.4,
+    "approval_status": "approved",
+    "rejection_reason": null,
+    "is_visible": true,
+    "is_demo": true,
+    "created_at": "2026-09-20T07:48:43.680Z",
+    "updated_at": "2026-12-17T07:48:43.680Z"
+  },
+  {
+    "id": "ven_foot",
+    "owner_user_id": "usr_v_foot",
+    "name": "HSR Footwear Studio",
+    "category": "Footwear",
+    "description": "Monsoon-ready sandals, everyday sneakers and running shoes, fitted in store. (Demo business)",
+    "contact_phone": "+91 98450 10003",
+    "contact_email": "foot@vipani.demo",
+    "address": "19th Main, Sector 2, HSR Layout",
+    "locality_id": "loc_hsr_s2",
+    "opening_hours": {
+      "open": "10:30",
+      "close": "21:30",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "image_url": "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=800&q=75&auto=format&fit=crop",
+    "auto_ads_enabled": true,
+    "ad_spend_saved_inr": 0,
+    "approval_status": "approved",
+    "rejection_reason": null,
+    "is_visible": true,
+    "is_demo": true,
+    "created_at": "2026-09-20T07:48:43.680Z",
+    "updated_at": "2026-12-17T07:48:43.680Z"
+  },
+  {
+    "id": "ven_brew",
+    "owner_user_id": "usr_v_brew",
+    "name": "Urban Brew Corner",
+    "category": "Coffee & Snacks",
+    "description": "Neighbourhood coffee bar: Chikmagalur beans, cold brew and fresh bakes. (Demo business)",
+    "contact_phone": "+91 98450 10004",
+    "contact_email": "brew@vipani.demo",
+    "address": "Corner of 22nd Cross & 27th Main, Sector 2",
+    "locality_id": "loc_hsr_s2",
+    "opening_hours": {
+      "open": "07:00",
+      "close": "23:00",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "image_url": "https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=800&q=75&auto=format&fit=crop",
+    "auto_ads_enabled": true,
+    "ad_spend_saved_inr": 9.1,
+    "approval_status": "approved",
+    "rejection_reason": null,
+    "is_visible": true,
+    "is_demo": true,
+    "created_at": "2026-09-20T07:48:43.680Z",
+    "updated_at": "2026-12-19T08:06:30.272Z"
+  },
+  {
+    "id": "ven_green",
+    "owner_user_id": "usr_v_green",
+    "name": "GreenNest Organics",
+    "category": "Organic",
+    "description": "Certified-organic produce boxes, cold-pressed oils and millet bakes. (Demo business)",
+    "contact_phone": "+91 98450 10005",
+    "contact_email": "green@vipani.demo",
+    "address": "12th Cross, Sector 2, HSR Layout",
+    "locality_id": "loc_hsr_s2",
+    "opening_hours": {
+      "open": "08:00",
+      "close": "20:30",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "image_url": "https://images.unsplash.com/photo-1488459716781-31db52582fe9?w=800&q=75&auto=format&fit=crop",
+    "auto_ads_enabled": true,
+    "ad_spend_saved_inr": 3.6,
+    "approval_status": "approved",
+    "rejection_reason": null,
+    "is_visible": true,
+    "is_demo": true,
+    "created_at": "2026-09-20T07:48:43.680Z",
+    "updated_at": "2026-12-19T08:04:52.670Z"
+  },
+  {
+    "id": "ven_tech",
+    "owner_user_id": "usr_v_tech",
+    "name": "Sector Two Tech Hub",
+    "category": "Electronics & Accessories",
+    "description": "Audio, chargers and work-from-home accessories with local warranty support. (Demo business)",
+    "contact_phone": "+91 98450 10006",
+    "contact_email": "tech@vipani.demo",
+    "address": "HSR BDA Complex Road, Sector 2",
+    "locality_id": "loc_hsr_s2",
+    "opening_hours": {
+      "open": "10:30",
+      "close": "21:00",
+      "days": [
+        0,
+        1,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "image_url": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800&q=75&auto=format&fit=crop",
+    "auto_ads_enabled": true,
+    "ad_spend_saved_inr": 3,
+    "approval_status": "approved",
+    "rejection_reason": null,
+    "is_visible": true,
+    "is_demo": true,
+    "created_at": "2026-09-20T07:48:43.680Z",
+    "updated_at": "2026-12-17T07:48:43.680Z"
+  },
+  {
+    "id": "ven_stat",
+    "owner_user_id": "usr_v_stat",
+    "name": "Sector 2 Stationery Corner",
+    "category": "Stationery & Books",
+    "description": "School and office stationery, art supplies and printing. (Demo applicant awaiting approval)",
+    "contact_phone": "+91 98450 10007",
+    "contact_email": "stat@vipani.demo",
+    "address": "24th Main, Sector 2, HSR Layout",
+    "locality_id": "loc_hsr_s2",
+    "opening_hours": {
+      "open": "09:00",
+      "close": "20:00",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "image_url": "https://images.unsplash.com/photo-1515823064-d6e0c04616a7?w=800&q=75&auto=format&fit=crop",
+    "auto_ads_enabled": true,
+    "ad_spend_saved_inr": 0,
+    "approval_status": "pending",
+    "rejection_reason": null,
+    "is_visible": true,
+    "is_demo": true,
+    "created_at": "2026-12-18T11:48:43.680Z",
+    "updated_at": "2026-12-18T11:48:43.680Z"
+  }
+]
