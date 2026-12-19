@@ -49,6 +49,15 @@ export const SCHEMAS: Record<CollectionName, Schema> = {
   sessions: {
     ...base, token_hash: "string", user_id: "string", created_at: "iso", expires_at: "iso", revoked_at: "iso?",
   },
+  notifications: {
+    ...base, recipient_user_id: "string", locality_id: "string", type: "string", order_id: "string", product_id: "string",
+    vendor_id: "string", buyer_display_name: "string", product_title: "string", product_image_url: "string?", price_inr: "int",
+    message: "string", read_by_user_ids: "array", clicked_by_user_ids: "array", created_at: "iso",
+  },
+  voice_logs: {
+    ...base, user_id: "string?", role: "string", route: "string", transcript: "string", detected_intent: "string",
+    status: "string", spoken_reply: "string", created_at: "iso",
+  },
 };
 
 const ENUMS: Partial<Record<CollectionName, Record<string, readonly (string | null)[]>>> = {
@@ -58,6 +67,11 @@ const ENUMS: Partial<Record<CollectionName, Record<string, readonly (string | nu
   reviews: { moderation_status: ["visible", "hidden"] },
   ugc_posts: { moderation_status: ["visible", "hidden"], media_type: ["photo", "video", "text"] },
   feed_ads: { moderation_status: ["active", "blocked"] },
+  notifications: { type: ["order_product_ad"], recipient_user_id: ["all_locality_users"] },
+  voice_logs: {
+    role: ["customer", "vendor", "admin", "guest"],
+    status: ["success", "needs_confirmation", "confirmed", "cancelled", "denied", "error", "unrecognized"],
+  },
 };
 
 const isIso = (v: unknown) => typeof v === "string" && !Number.isNaN(Date.parse(v)) && /^\d{4}-\d{2}-\d{2}T/.test(v);

@@ -374,7 +374,8 @@
     "category": "Coffee & Snacks",
     "tags": [
       "chai",
-      "snacks"
+      "snacks",
+      "bakery"
     ],
     "use_cases": [
       "evening snack"
@@ -394,13 +395,15 @@
     "id": "prd_cookies",
     "vendor_id": "ven_brew",
     "locality_id": "loc_hsr_s2",
-    "name": "Choco-chip Cookie Box",
-    "description": "Twelve chewy choco-chip cookies baked in-house every afternoon.",
+    "name": "Millet Choco-chip Cookies",
+    "description": "Twelve chewy ragi-millet choco-chip cookies baked in-house every afternoon.",
     "category": "Coffee & Snacks",
     "tags": [
       "cookies",
       "snacks",
-      "gifting"
+      "gifting",
+      "bakery",
+      "millet"
     ],
     "use_cases": [
       "gifting",
@@ -505,7 +508,8 @@
     "tags": [
       "organic",
       "bread",
-      "millet"
+      "millet",
+      "bakery"
     ],
     "use_cases": [
       "breakfast"

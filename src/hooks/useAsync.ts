@@ -24,6 +24,12 @@ export function useApi<T>(path: string | null) {
   }, [path]);
 
   useEffect(() => { void load(); }, [load]);
+  // Voice commands (and other writers) broadcast this so open views stay current.
+  useEffect(() => {
+    const onChange = () => void load(true);
+    window.addEventListener("vipani:data-changed", onChange);
+    return () => window.removeEventListener("vipani:data-changed", onChange);
+  }, [load]);
 
   return { data, error, loading, reload: () => load(true), setData };
 }

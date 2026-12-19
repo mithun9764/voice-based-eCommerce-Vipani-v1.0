@@ -69,6 +69,14 @@ export function adminRoutes(c: Container, opts: { clearUploads: () => void }) {
     const u = await c.users.setUserStatus(String(req.params.id), req.body?.status);
     res.json({ id: u.id, status: u.status });
   });
+  /** KPI & analytics dashboard (role re-checked inside AnalyticsProcessor). */
+  r.get("/analytics", (req, res) => res.json(c.analytics.getDashboard(mustActor(req), {
+    range: req.query.range, vendor_id: req.query.vendor_id, conversion_factor: req.query.conversion_factor,
+  })));
+  r.get("/voice-logs", (req, res) => res.json({
+    logs: c.voiceLogs.list(mustActor(req), { limit: Number(req.query.limit) || undefined, status: req.query.status, role: req.query.role, q: req.query.q }),
+    stats: c.voiceLogs.stats(mustActor(req)),
+  }));
   r.get("/orders", (_req, res) => res.json(c.store.read("orders").sort((a, b) => b.created_at.localeCompare(a.created_at)).slice(0, 200)));
 
   /** Reset Demo JSON: restores every seeded entity, clears sessions (including this one) and uploads. */

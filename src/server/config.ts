@@ -1,5 +1,8 @@
-import "dotenv/config";
+import { config as loadEnv } from "dotenv";
 import path from "node:path";
+
+// Secrets live server-side only. `.env.local` (git-ignored) wins over `.env`.
+loadEnv({ path: [".env.local", ".env"], quiet: true });
 
 const root = process.cwd();
 const num = (v: string | undefined, d: number) => (v && Number.isFinite(Number(v)) ? Number(v) : d);
@@ -16,6 +19,12 @@ export const config = {
   elevenlabs: {
     apiKey: process.env.ELEVENLABS_API_KEY?.trim() || "",
     voiceId: process.env.ELEVENLABS_VOICE_ID?.trim() || "21m00Tcm4TlvDq8ikWAM",
+    /** Optional per-role voices, e.g. ELEVENLABS_VOICE_ID_VENDOR. */
+    roleVoices: {
+      customer: process.env.ELEVENLABS_VOICE_ID_CUSTOMER?.trim() || "",
+      vendor: process.env.ELEVENLABS_VOICE_ID_VENDOR?.trim() || "",
+      admin: process.env.ELEVENLABS_VOICE_ID_ADMIN?.trim() || "",
+    } as Record<string, string>,
     ttsModel: process.env.ELEVENLABS_TTS_MODEL?.trim() || "eleven_multilingual_v2",
     sttModel: process.env.ELEVENLABS_STT_MODEL?.trim() || "scribe_v1",
   },

@@ -39,7 +39,7 @@ export function VendorDirectory() {
       ) : (
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {data.map((v) => (
-            <Link key={v.id} to={`/vendors/${v.id}`} className="card overflow-hidden transition hover:shadow-[var(--shadow-lift)]">
+            <Link key={v.id} to={`/vendors/${v.id}`} data-voice-target={`vendor-${v.id}`} className="card overflow-hidden transition hover:shadow-[var(--shadow-lift)]">
               <Img src={v.image_url} alt="" className="aspect-[16/9] w-full" label={v.name} />
               <div className="p-4">
                 <div className="flex items-start justify-between gap-2">

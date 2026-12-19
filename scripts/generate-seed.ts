@@ -25,8 +25,8 @@ const LOC = "loc_hsr_s2";
 const localities: Locality[] = [{ id: LOC, name: "HSR Layout Sector 2", pincode: "560102", city: "Bengaluru", is_locked: true }];
 
 /* ------------------------------------------------------------------ users */
-const privacy = (share: boolean, showName: boolean, plm: boolean) => ({
-  share_purchases_to_feed: share, show_name_on_posts: showName, allow_people_like_me: plm,
+const privacy = (share: boolean, showName: boolean, plm: boolean, nameInProof = false) => ({
+  share_purchases_to_feed: share, show_name_on_posts: showName, allow_people_like_me: plm, show_name_in_proof: nameInProof,
 });
 const user = (id: string, email: string, name: string, role: User["role"], extra: Partial<User> = {}): User => ({
   id, email, name, role, locality_id: LOC, avatar_url: null, interests: [], budget_band: null,
@@ -36,16 +36,16 @@ const user = (id: string, email: string, name: string, role: User["role"], extra
 
 const customers: User[] = [
   user("usr_c01", "ananya@vipani.demo", "Ananya Rao", "customer", { interests: ["Footwear", "Monsoon prep", "Coffee & snacks"], budget_band: "mid", privacy: privacy(false, true, true) }),
-  user("usr_c02", "rahul@vipani.demo", "Rahul Menon", "customer", { interests: ["Coffee & snacks", "Work from home", "Gadgets"], budget_band: "mid", privacy: privacy(true, true, true) }),
-  user("usr_c03", "priya@vipani.demo", "Priya Nair", "customer", { interests: ["Organic living", "Fresh groceries", "Cooking"], budget_band: "premium", privacy: privacy(true, true, true) }),
+  user("usr_c02", "rahul@vipani.demo", "Rahul Menon", "customer", { interests: ["Coffee & snacks", "Work from home", "Gadgets"], budget_band: "mid", privacy: privacy(true, true, true, true) }),
+  user("usr_c03", "priya@vipani.demo", "Priya Nair", "customer", { interests: ["Organic living", "Fresh groceries", "Cooking"], budget_band: "premium", privacy: privacy(true, true, true, true) }),
   user("usr_c04", "karthik@vipani.demo", "Karthik Shetty", "customer", { interests: ["Organic living", "Fitness", "Cooking"], budget_band: "mid", privacy: privacy(true, false, true) }),
   user("usr_c05", "meera@vipani.demo", "Meera Iyer", "customer", { interests: ["Footwear", "Monsoon prep", "Home essentials"], budget_band: "mid", privacy: privacy(true, true, false) }),
   user("usr_c06", "arjun@vipani.demo", "Arjun Reddy", "customer", { interests: ["Gadgets", "Work from home", "Fitness"], budget_band: "premium", privacy: privacy(true, true, true) }),
-  user("usr_c07", "sneha@vipani.demo", "Sneha Kulkarni", "customer", { interests: ["Coffee & snacks", "Gifting", "Home essentials"], budget_band: "mid", privacy: privacy(true, true, true) }),
+  user("usr_c07", "sneha@vipani.demo", "Sneha Kulkarni", "customer", { interests: ["Coffee & snacks", "Gifting", "Home essentials"], budget_band: "mid", privacy: privacy(true, true, true, true) }),
   user("usr_c08", "vikram@vipani.demo", "Vikram Gowda", "customer", { interests: ["Footwear", "Fitness", "Gadgets"], budget_band: "mid", privacy: privacy(true, false, true) }),
   user("usr_c09", "divya@vipani.demo", "Divya Hegde", "customer", { interests: ["Home essentials", "Gifting", "Organic living"], budget_band: "premium", privacy: privacy(false, true, false) }),
   user("usr_c10", "rohan@vipani.demo", "Rohan Das", "customer", { interests: ["Home essentials", "Monsoon prep", "Fresh groceries"], budget_band: "budget", privacy: privacy(true, true, true) }),
-  user("usr_c11", "fatima@vipani.demo", "Fatima Sheikh", "customer", { interests: ["Fresh groceries", "Kids & family", "Cooking"], budget_band: "budget", privacy: privacy(true, true, true) }),
+  user("usr_c11", "fatima@vipani.demo", "Fatima Sheikh", "customer", { interests: ["Fresh groceries", "Kids & family", "Cooking"], budget_band: "budget", privacy: privacy(true, true, true, true) }),
   user("usr_c12", "nikhil@vipani.demo", "Nikhil Bhat", "customer", { interests: ["Gadgets", "Coffee & snacks", "Work from home"], budget_band: "mid", privacy: privacy(true, false, true) }),
 ];
 
@@ -112,13 +112,13 @@ const products: Product[] = [
 
   product("prd_beans", "ven_brew", C, "Chikmagalur Filter Coffee Beans", "Medium-roast 80:20 coffee–chicory blend, ground fresh to order.", 320, 360, 40, "250 g", "1447933601403-0c6688de566e", ["coffee", "filter coffee"], ["breakfast", "work from home"]),
   product("prd_coldbrew", "ven_brew", C, "Cold Brew Coffee Bottle", "16-hour steeped single-origin cold brew. Keeps 5 days refrigerated.", 180, 200, 30, "300 ml", "1461023058943-07fcbe16d735", ["coffee", "cold brew"], ["work from home", "summer"]),
-  product("prd_chai", "ven_brew", C, "Masala Chai & Butter Cookies Combo", "A flask of fresh masala chai with four butter cookies.", 140, 160, 25, "combo", "1544787219-7f47ccb76574", ["chai", "snacks"], ["evening snack"]),
-  product("prd_cookies", "ven_brew", C, "Choco-chip Cookie Box", "Twelve chewy choco-chip cookies baked in-house every afternoon.", 260, 290, 20, "12 pcs", "1558961363-fa8fdf82db35", ["cookies", "snacks", "gifting"], ["gifting", "kids"]),
+  product("prd_chai", "ven_brew", C, "Masala Chai & Butter Cookies Combo", "A flask of fresh masala chai with four butter cookies.", 140, 160, 25, "combo", "1544787219-7f47ccb76574", ["chai", "snacks", "bakery"], ["evening snack"]),
+  product("prd_cookies", "ven_brew", C, "Millet Choco-chip Cookies", "Twelve chewy ragi-millet choco-chip cookies baked in-house every afternoon.", 260, 290, 20, "12 pcs", "1558961363-fa8fdf82db35", ["cookies", "snacks", "gifting", "bakery", "millet"], ["gifting", "kids"]),
 
   product("prd_oil", "ven_green", O, "Cold-pressed Olive Oil", "Extra-virgin, cold-pressed olive oil in UV-safe glass.", 549, 649, 15, "500 ml", "1474979266404-7eaacbcd87c5", ["organic", "cooking oil"], ["cooking", "salads"]),
   product("prd_fruitbox", "ven_green", O, "Seasonal Organic Fruit Box", "Three kilos of seasonal certified-organic fruit, picked this week.", 699, 799, 12, "3 kg", "1610832958506-aa56368176cf", ["organic", "fruit"], ["family", "snacking"]),
   product("prd_vegbox", "ven_green", O, "Farm Veggie Box", "Mixed organic vegetables from farms near Hoskote.", 549, 599, 14, "4 kg", "1610348725531-843dff563e2c", ["organic", "vegetables"], ["cooking", "family"]),
-  product("prd_sourdough", "ven_green", O, "Millet Sourdough Loaf", "Naturally leavened sourdough with ragi and jowar.", 220, 240, 10, "450 g", "1509440159596-0249088772ff", ["organic", "bread", "millet"], ["breakfast"]),
+  product("prd_sourdough", "ven_green", O, "Millet Sourdough Loaf", "Naturally leavened sourdough with ragi and jowar.", 220, 240, 10, "450 g", "1509440159596-0249088772ff", ["organic", "bread", "millet", "bakery"], ["breakfast"]),
 
   product("prd_headphones", "ven_tech", E, "StudioBeat Over-ear Headphones", "Closed-back headphones with 40-hour battery and a detachable mic.", 2999, 3999, 8, "1 unit", "1583394838336-acd977736f90", ["audio", "work from home"], ["work from home", "music"]),
   product("prd_earbuds", "ven_tech", E, "PocketPods Wireless Earbuds", "Compact ANC earbuds with 30-hour case battery and IPX4 rain resistance.", 1499, 1999, 15, "1 unit", "1606220588913-b3aacb4d2f46", ["audio", "wireless", "monsoon"], ["commute", "fitness"]),
@@ -206,6 +206,10 @@ const reviews: Review[] = [
   review("ord_s22", 4, "Comfortable from day one. Sizing runs half a size large.", false, 12),
   review("ord_s27", 4, "Light and bouncy. Good for 5 km lake loops.", true, 24,
     [], { rating: 5, text: "(Illustrative Day 30 sample) 120 km in and the cushioning still feels new.", photo_urls: [], created_at: ago(30) }),
+  // Mixed feedback so sentiment and "at-risk product" views have real signal.
+  review("ord_s17", 3, "Fine for calls, but the battery lasts about 4 hours, not the 6 on the box.", false, 18),
+  review("ord_s23", 2, "The scroll wheel started squeaking within a week. Shop offered a swap.", false, 30),
+  review("ord_s24", 3, "Crisp apples, though two in the pack were bruised.", false, 14),
 ];
 
 /* -------------------------------------------------------------------- UGC */
@@ -234,13 +238,15 @@ const ugc_posts: UgcPost[] = [
 ];
 
 /* ------------------------------------------------------------- write seed */
-const data: Omit<Collections, "feed_ads" | "sessions"> = { users, localities, vendors, products, orders, reviews, ugc_posts };
+const data: Omit<Collections, "feed_ads" | "sessions" | "voice_logs" | "notifications"> = { users, localities, vendors, products, orders, reviews, ugc_posts };
 fs.mkdirSync(SEED_DIR, { recursive: true });
 const write = (name: string, v: unknown) => fs.writeFileSync(path.join(SEED_DIR, `${name}.json`), JSON.stringify(v, null, 2) + "\n");
 write("meta", { anchor: ANCHOR.toISOString(), note: "Demonstration data. Timestamps are shifted so ANCHOR maps to the moment data is loaded or reset." });
 for (const [k, v] of Object.entries(data)) write(k, v);
 write("feed_ads", []);
 write("sessions", []);
+write("voice_logs", []);
+write("notifications", []);
 
 // Build purchase-proof cards with the real engine, at the anchor time.
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "vipani-seed-"));
@@ -268,10 +274,29 @@ await c.store.transaction(["feed_ads", "vendors"], (d) => {
 });
 write("feed_ads", c.store.read("feed_ads"));
 write("vendors", c.store.read("vendors"));
+
+// Live order-as-ad notifications for every shared, completed order (same code path as checkout),
+// with deterministic illustrative read/click activity from other neighbours for the CTR KPI.
+await c.store.transaction(["notifications", "users", "products", "vendors"], (d) => {
+  const shared = [...orders].sort((a, b) => a.created_at.localeCompare(b.created_at));
+  let i = 0;
+  for (const o of shared) {
+    const n = c.notifications.createForOrder(d, o);
+    if (!n) continue;
+    i++;
+    n.id = `notif_${String(i).padStart(3, "0")}`;
+    const others = customers.filter((cu) => cu.id !== o.user_id);
+    n.read_by_user_ids = others.filter((_, k) => (k + i) % 3 !== 0).map((cu) => cu.id);
+    n.clicked_by_user_ids = n.read_by_user_ids.filter((_, k) => (k + i) % 4 === 0);
+  }
+});
+write("notifications", c.store.read("notifications"));
 const ads = c.store.read("feed_ads");
+const notifCount = c.store.read("notifications").length;
 fs.rmSync(tmp, { recursive: true, force: true });
 console.log(`Seed written to ${SEED_DIR}`);
 console.log(`  users ${users.length} (customers ${customers.length}, vendor accounts ${vendorOwners.length}, admin 1)`);
 console.log(`  vendors ${vendors.length}, products ${products.length}, orders ${orders.length}, reviews ${reviews.length}, posts ${ugc_posts.length}`);
+console.log(`  notifications ${notifCount}`);
 console.log(`  proof cards ${ads.length} (eligible ${ads.filter((a) => a.is_eligible).length})`);
 for (const a of ads) console.log(`    ${a.product_id.padEnd(16)} buyers=${a.buyer_count_7d} eligible=${a.is_eligible} impressions=${a.qualified_impressions}`);

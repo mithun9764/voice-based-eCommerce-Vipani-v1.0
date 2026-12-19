@@ -11,14 +11,15 @@
     "privacy": {
       "share_purchases_to_feed": false,
       "show_name_on_posts": false,
-      "allow_people_like_me": false
+      "allow_people_like_me": false,
+      "show_name_in_proof": false
     },
     "onboarding_complete": true,
     "vendor_id": null,
     "status": "active",
     "is_demo": true,
-    "created_at": "2026-10-20T07:48:43.680Z",
-    "updated_at": "2026-11-19T07:48:43.680Z"
+    "created_at": "2026-10-20T10:30:33.115Z",
+    "updated_at": "2026-11-19T10:30:33.115Z"
   },
   {
     "id": "usr_v_fresh",
@@ -32,14 +33,15 @@
     "privacy": {
       "share_purchases_to_feed": false,
       "show_name_on_posts": false,
-      "allow_people_like_me": false
+      "allow_people_like_me": false,
+      "show_name_in_proof": false
     },
     "onboarding_complete": true,
     "vendor_id": "ven_fresh",
     "status": "active",
     "is_demo": true,
-    "created_at": "2026-10-20T07:48:43.680Z",
-    "updated_at": "2026-11-19T07:48:43.680Z"
+    "created_at": "2026-10-20T10:30:33.115Z",
+    "updated_at": "2026-11-19T10:30:33.115Z"
   },
   {
     "id": "usr_v_home",
@@ -53,14 +55,15 @@
     "privacy": {
       "share_purchases_to_feed": false,
       "show_name_on_posts": false,
-      "allow_people_like_me": false
+      "allow_people_like_me": false,
+      "show_name_in_proof": false
     },
     "onboarding_complete": true,
     "vendor_id": "ven_home",
     "status": "active",
     "is_demo": true,
-    "created_at": "2026-10-20T07:48:43.680Z",
-    "updated_at": "2026-11-19T07:48:43.680Z"
+    "created_at": "2026-10-20T10:30:33.115Z",
+    "updated_at": "2026-11-19T10:30:33.115Z"
   },
   {
     "id": "usr_v_foot",
@@ -74,14 +77,15 @@
     "privacy": {
       "share_purchases_to_feed": false,
       "show_name_on_posts": false,
-      "allow_people_like_me": false
+      "allow_people_like_me": false,
+      "show_name_in_proof": false
     },
     "onboarding_complete": true,
     "vendor_id": "ven_foot",
     "status": "active",
     "is_demo": true,
-    "created_at": "2026-10-20T07:48:43.680Z",
-    "updated_at": "2026-11-19T07:48:43.680Z"
+    "created_at": "2026-10-20T10:30:33.115Z",
+    "updated_at": "2026-11-19T10:30:33.115Z"
   },
   {
     "id": "usr_v_brew",
@@ -95,14 +99,15 @@
     "privacy": {
       "share_purchases_to_feed": false,
       "show_name_on_posts": false,
-      "allow_people_like_me": false
+      "allow_people_like_me": false,
+      "show_name_in_proof": false
     },
     "onboarding_complete": true,
     "vendor_id": "ven_brew",
     "status": "active",
     "is_demo": true,
-    "created_at": "2026-10-20T07:48:43.680Z",
-    "updated_at": "2026-11-19T07:48:43.680Z"
+    "created_at": "2026-10-20T10:30:33.115Z",
+    "updated_at": "2026-11-19T10:30:33.115Z"
   },
   {
     "id": "usr_v_green",
@@ -116,14 +121,15 @@
     "privacy": {
       "share_purchases_to_feed": false,
       "show_name_on_posts": false,
-      "allow_people_like_me": false
+      "allow_people_like_me": false,
+      "show_name_in_proof": false
     },
     "onboarding_complete": true,
     "vendor_id": "ven_green",
     "status": "active",
     "is_demo": true,
-    "created_at": "2026-10-20T07:48:43.680Z",
-    "updated_at": "2026-11-19T07:48:43.680Z"
+    "created_at": "2026-10-20T10:30:33.115Z",
+    "updated_at": "2026-11-19T10:30:33.115Z"
   },
   {
     "id": "usr_v_tech",
@@ -137,14 +143,15 @@
     "privacy": {
       "share_purchases_to_feed": false,
       "show_name_on_posts": false,
-      "allow_people_like_me": false
+      "allow_people_like_me": false,
+      "show_name_in_proof": false
     },
     "onboarding_complete": true,
     "vendor_id": "ven_tech",
     "status": "active",
     "is_demo": true,
-    "created_at": "2026-10-20T07:48:43.680Z",
-    "updated_at": "2026-11-19T07:48:43.680Z"
+    "created_at": "2026-10-20T10:30:33.115Z",
+    "updated_at": "2026-11-19T10:30:33.115Z"
   },
   {
     "id": "usr_v_stat",
@@ -158,14 +165,15 @@
     "privacy": {
       "share_purchases_to_feed": false,
       "show_name_on_posts": false,
-      "allow_people_like_me": false
+      "allow_people_like_me": false,
+      "show_name_in_proof": false
     },
     "onboarding_complete": true,
     "vendor_id": "ven_stat",
     "status": "active",
     "is_demo": true,
-    "created_at": "2026-12-18T11:48:43.680Z",
-    "updated_at": "2026-12-18T11:48:43.680Z"
+    "created_at": "2026-12-18T14:30:33.115Z",
+    "updated_at": "2026-12-18T14:30:33.115Z"
   },
   {
     "id": "usr_c01",
@@ -183,14 +191,15 @@
     "privacy": {
       "share_purchases_to_feed": false,
       "show_name_on_posts": true,
-      "allow_people_like_me": true
+      "allow_people_like_me": true,
+      "show_name_in_proof": false
     },
     "onboarding_complete": true,
     "vendor_id": null,
     "status": "active",
     "is_demo": true,
-    "created_at": "2026-10-20T07:48:43.680Z",
-    "updated_at": "2026-11-19T07:48:43.680Z"
+    "created_at": "2026-10-20T10:30:33.115Z",
+    "updated_at": "2026-11-19T10:30:33.115Z"
   },
   {
     "id": "usr_c02",
@@ -208,14 +217,15 @@
     "privacy": {
       "share_purchases_to_feed": true,
       "show_name_on_posts": true,
-      "allow_people_like_me": true
+      "allow_people_like_me": true,
+      "show_name_in_proof": true
     },
     "onboarding_complete": true,
     "vendor_id": null,
     "status": "active",
     "is_demo": true,
-    "created_at": "2026-10-20T07:48:43.680Z",
-    "updated_at": "2026-11-19T07:48:43.680Z"
+    "created_at": "2026-10-20T10:30:33.115Z",
+    "updated_at": "2026-11-19T10:30:33.115Z"
   },
   {
     "id": "usr_c03",
@@ -233,14 +243,15 @@
     "privacy": {
       "share_purchases_to_feed": true,
       "show_name_on_posts": true,
-      "allow_people_like_me": true
+      "allow_people_like_me": true,
+      "show_name_in_proof": true
     },
     "onboarding_complete": true,
     "vendor_id": null,
     "status": "active",
     "is_demo": true,
-    "created_at": "2026-10-20T07:48:43.680Z",
-    "updated_at": "2026-11-19T07:48:43.680Z"
+    "created_at": "2026-10-20T10:30:33.115Z",
+    "updated_at": "2026-11-19T10:30:33.115Z"
   },
   {
     "id": "usr_c04",
@@ -258,14 +269,15 @@
     "privacy": {
       "share_purchases_to_feed": true,
       "show_name_on_posts": false,
-      "allow_people_like_me": true
+      "allow_people_like_me": true,
+      "show_name_in_proof": false
     },
     "onboarding_complete": true,
     "vendor_id": null,
     "status": "active",
     "is_demo": true,
-    "created_at": "2026-10-20T07:48:43.680Z",
-    "updated_at": "2026-11-19T07:48:43.680Z"
+    "created_at": "2026-10-20T10:30:33.115Z",
+    "updated_at": "2026-11-19T10:30:33.115Z"
   },
   {
     "id": "usr_c05",
@@ -283,14 +295,15 @@
     "privacy": {
       "share_purchases_to_feed": true,
       "show_name_on_posts": true,
-      "allow_people_like_me": false
+      "allow_people_like_me": false,
+      "show_name_in_proof": false
     },
     "onboarding_complete": true,
     "vendor_id": null,
     "status": "active",
     "is_demo": true,
-    "created_at": "2026-10-20T07:48:43.680Z",
-    "updated_at": "2026-11-19T07:48:43.680Z"
+    "created_at": "2026-10-20T10:30:33.115Z",
+    "updated_at": "2026-11-19T10:30:33.115Z"
   },
   {
     "id": "usr_c06",
@@ -308,14 +321,15 @@
     "privacy": {
       "share_purchases_to_feed": true,
       "show_name_on_posts": true,
-      "allow_people_like_me": true
+      "allow_people_like_me": true,
+      "show_name_in_proof": false
     },
     "onboarding_complete": true,
     "vendor_id": null,
     "status": "active",
     "is_demo": true,
-    "created_at": "2026-10-20T07:48:43.680Z",
-    "updated_at": "2026-11-19T07:48:43.680Z"
+    "created_at": "2026-10-20T10:30:33.115Z",
+    "updated_at": "2026-11-19T10:30:33.115Z"
   },
   {
     "id": "usr_c07",
@@ -333,14 +347,15 @@
     "privacy": {
       "share_purchases_to_feed": true,
       "show_name_on_posts": true,
-      "allow_people_like_me": true
+      "allow_people_like_me": true,
+      "show_name_in_proof": true
     },
     "onboarding_complete": true,
     "vendor_id": null,
     "status": "active",
     "is_demo": true,
-    "created_at": "2026-10-20T07:48:43.680Z",
-    "updated_at": "2026-11-19T07:48:43.680Z"
+    "created_at": "2026-10-20T10:30:33.115Z",
+    "updated_at": "2026-11-19T10:30:33.115Z"
   },
   {
     "id": "usr_c08",
@@ -358,14 +373,15 @@
     "privacy": {
       "share_purchases_to_feed": true,
       "show_name_on_posts": false,
-      "allow_people_like_me": true
+      "allow_people_like_me": true,
+      "show_name_in_proof": false
     },
     "onboarding_complete": true,
     "vendor_id": null,
     "status": "active",
     "is_demo": true,
-    "created_at": "2026-10-20T07:48:43.680Z",
-    "updated_at": "2026-11-19T07:48:43.680Z"
+    "created_at": "2026-10-20T10:30:33.115Z",
+    "updated_at": "2026-11-19T10:30:33.115Z"
   },
   {
     "id": "usr_c09",
@@ -383,14 +399,15 @@
     "privacy": {
       "share_purchases_to_feed": false,
       "show_name_on_posts": true,
-      "allow_people_like_me": false
+      "allow_people_like_me": false,
+      "show_name_in_proof": false
     },
     "onboarding_complete": true,
     "vendor_id": null,
     "status": "active",
     "is_demo": true,
-    "created_at": "2026-10-20T07:48:43.680Z",
-    "updated_at": "2026-11-19T07:48:43.680Z"
+    "created_at": "2026-10-20T10:30:33.115Z",
+    "updated_at": "2026-11-19T10:30:33.115Z"
   },
   {
     "id": "usr_c10",
@@ -408,14 +425,15 @@
     "privacy": {
       "share_purchases_to_feed": true,
       "show_name_on_posts": true,
-      "allow_people_like_me": true
+      "allow_people_like_me": true,
+      "show_name_in_proof": false
     },
     "onboarding_complete": true,
     "vendor_id": null,
     "status": "active",
     "is_demo": true,
-    "created_at": "2026-10-20T07:48:43.680Z",
-    "updated_at": "2026-11-19T07:48:43.680Z"
+    "created_at": "2026-10-20T10:30:33.115Z",
+    "updated_at": "2026-11-19T10:30:33.115Z"
   },
   {
     "id": "usr_c11",
@@ -433,14 +451,15 @@
     "privacy": {
       "share_purchases_to_feed": true,
       "show_name_on_posts": true,
-      "allow_people_like_me": true
+      "allow_people_like_me": true,
+      "show_name_in_proof": true
     },
     "onboarding_complete": true,
     "vendor_id": null,
     "status": "active",
     "is_demo": true,
-    "created_at": "2026-10-20T07:48:43.680Z",
-    "updated_at": "2026-11-19T07:48:43.680Z"
+    "created_at": "2026-10-20T10:30:33.115Z",
+    "updated_at": "2026-11-19T10:30:33.115Z"
   },
   {
     "id": "usr_c12",
@@ -458,13 +477,14 @@
     "privacy": {
       "share_purchases_to_feed": true,
       "show_name_on_posts": false,
-      "allow_people_like_me": true
+      "allow_people_like_me": true,
+      "show_name_in_proof": false
     },
     "onboarding_complete": true,
     "vendor_id": null,
     "status": "active",
     "is_demo": true,
-    "created_at": "2026-10-20T07:48:43.680Z",
-    "updated_at": "2026-11-19T07:48:43.680Z"
+    "created_at": "2026-10-20T10:30:33.115Z",
+    "updated_at": "2026-11-19T10:30:33.115Z"
   }
 ]

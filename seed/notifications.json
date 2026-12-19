@@ -1,0 +1,678 @@
+[
+  {
+    "id": "notif_001",
+    "recipient_user_id": "all_locality_users",
+    "locality_id": "loc_hsr_s2",
+    "type": "order_product_ad",
+    "order_id": "ord_s27",
+    "product_id": "prd_runner",
+    "vendor_id": "ven_foot",
+    "buyer_display_name": "A neighbour in Sector 2",
+    "product_title": "TrailFlex Knit Running Shoes",
+    "product_image_url": "https://images.unsplash.com/photo-1562183241-b937e95585b6?w=800&q=75&auto=format&fit=crop",
+    "price_inr": 2499,
+    "message": "A neighbour in Sector 2 just bought TrailFlex Knit Running Shoes (₹2,499) from HSR Footwear Studio!",
+    "read_by_user_ids": [
+      "usr_c01",
+      "usr_c02",
+      "usr_c04",
+      "usr_c05",
+      "usr_c08",
+      "usr_c09",
+      "usr_c11",
+      "usr_c12"
+    ],
+    "clicked_by_user_ids": [
+      "usr_c05",
+      "usr_c12"
+    ],
+    "created_at": "2026-12-08T06:30:00.000Z"
+  },
+  {
+    "id": "notif_002",
+    "recipient_user_id": "all_locality_users",
+    "locality_id": "loc_hsr_s2",
+    "type": "order_product_ad",
+    "order_id": "ord_s25",
+    "product_id": "prd_oil",
+    "vendor_id": "ven_green",
+    "buyer_display_name": "A neighbour in Sector 2",
+    "product_title": "Cold-pressed Olive Oil",
+    "product_image_url": "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=800&q=75&auto=format&fit=crop",
+    "price_inr": 549,
+    "message": "A neighbour in Sector 2 just bought Cold-pressed Olive Oil (₹549) from GreenNest Organics!",
+    "read_by_user_ids": [
+      "usr_c01",
+      "usr_c03",
+      "usr_c05",
+      "usr_c07",
+      "usr_c08",
+      "usr_c10",
+      "usr_c11"
+    ],
+    "clicked_by_user_ids": [
+      "usr_c05",
+      "usr_c11"
+    ],
+    "created_at": "2026-12-10T06:30:00.000Z"
+  },
+  {
+    "id": "notif_003",
+    "recipient_user_id": "all_locality_users",
+    "locality_id": "loc_hsr_s2",
+    "type": "order_product_ad",
+    "order_id": "ord_s17",
+    "product_id": "prd_earbuds",
+    "vendor_id": "ven_tech",
+    "buyer_display_name": "A neighbour in Sector 2",
+    "product_title": "PocketPods Wireless Earbuds",
+    "product_image_url": "https://images.unsplash.com/photo-1606220588913-b3aacb4d2f46?w=800&q=75&auto=format&fit=crop",
+    "price_inr": 1499,
+    "message": "A neighbour in Sector 2 just bought PocketPods Wireless Earbuds (₹1,499) from Sector Two Tech Hub!",
+    "read_by_user_ids": [
+      "usr_c02",
+      "usr_c03",
+      "usr_c05",
+      "usr_c06",
+      "usr_c08",
+      "usr_c09",
+      "usr_c11"
+    ],
+    "clicked_by_user_ids": [
+      "usr_c03",
+      "usr_c09"
+    ],
+    "created_at": "2026-12-13T10:30:00.000Z"
+  },
+  {
+    "id": "notif_004",
+    "recipient_user_id": "all_locality_users",
+    "locality_id": "loc_hsr_s2",
+    "type": "order_product_ad",
+    "order_id": "ord_s05",
+    "product_id": "prd_coldbrew",
+    "vendor_id": "ven_brew",
+    "buyer_display_name": "Rahul M.",
+    "product_title": "Cold Brew Coffee Bottle",
+    "product_image_url": "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=800&q=75&auto=format&fit=crop",
+    "price_inr": 180,
+    "message": "Rahul M. just bought Cold Brew Coffee Bottle (₹180) from Urban Brew Corner!",
+    "read_by_user_ids": [
+      "usr_c01",
+      "usr_c03",
+      "usr_c05",
+      "usr_c06",
+      "usr_c08",
+      "usr_c09",
+      "usr_c11",
+      "usr_c12"
+    ],
+    "clicked_by_user_ids": [
+      "usr_c01",
+      "usr_c08"
+    ],
+    "created_at": "2026-12-13T20:30:00.000Z"
+  },
+  {
+    "id": "notif_005",
+    "recipient_user_id": "all_locality_users",
+    "locality_id": "loc_hsr_s2",
+    "type": "order_product_ad",
+    "order_id": "ord_s11",
+    "product_id": "prd_beans",
+    "vendor_id": "ven_brew",
+    "buyer_display_name": "Rahul M.",
+    "product_title": "Chikmagalur Filter Coffee Beans",
+    "product_image_url": "https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=800&q=75&auto=format&fit=crop",
+    "price_inr": 320,
+    "message": "Rahul M. just bought Chikmagalur Filter Coffee Beans (₹320) from Urban Brew Corner!",
+    "read_by_user_ids": [
+      "usr_c01",
+      "usr_c04",
+      "usr_c05",
+      "usr_c07",
+      "usr_c08",
+      "usr_c10",
+      "usr_c11"
+    ],
+    "clicked_by_user_ids": [
+      "usr_c07"
+    ],
+    "created_at": "2026-12-14T08:30:00.000Z"
+  },
+  {
+    "id": "notif_006",
+    "recipient_user_id": "all_locality_users",
+    "locality_id": "loc_hsr_s2",
+    "type": "order_product_ad",
+    "order_id": "ord_s20",
+    "product_id": "prd_spray",
+    "vendor_id": "ven_home",
+    "buyer_display_name": "Fatima S.",
+    "product_title": "Citrus Multi-Surface Cleaner",
+    "product_image_url": "https://images.unsplash.com/photo-1563453392212-326f5e854473?w=800&q=75&auto=format&fit=crop",
+    "price_inr": 149,
+    "message": "Fatima S. just bought Citrus Multi-Surface Cleaner (₹149) from Namma Home Store!",
+    "read_by_user_ids": [
+      "usr_c02",
+      "usr_c03",
+      "usr_c05",
+      "usr_c06",
+      "usr_c08",
+      "usr_c09",
+      "usr_c12"
+    ],
+    "clicked_by_user_ids": [
+      "usr_c05",
+      "usr_c12"
+    ],
+    "created_at": "2026-12-14T16:30:00.000Z"
+  },
+  {
+    "id": "notif_007",
+    "recipient_user_id": "all_locality_users",
+    "locality_id": "loc_hsr_s2",
+    "type": "order_product_ad",
+    "order_id": "ord_s04",
+    "product_id": "prd_coldbrew",
+    "vendor_id": "ven_brew",
+    "buyer_display_name": "A neighbour in Sector 2",
+    "product_title": "Cold Brew Coffee Bottle",
+    "product_image_url": "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=800&q=75&auto=format&fit=crop",
+    "price_inr": 180,
+    "message": "A neighbour in Sector 2 just bought Cold Brew Coffee Bottle (₹180) from Urban Brew Corner!",
+    "read_by_user_ids": [
+      "usr_c01",
+      "usr_c02",
+      "usr_c04",
+      "usr_c05",
+      "usr_c08",
+      "usr_c09",
+      "usr_c11",
+      "usr_c12"
+    ],
+    "clicked_by_user_ids": [
+      "usr_c02",
+      "usr_c09"
+    ],
+    "created_at": "2026-12-15T02:30:00.000Z"
+  },
+  {
+    "id": "notif_008",
+    "recipient_user_id": "all_locality_users",
+    "locality_id": "loc_hsr_s2",
+    "type": "order_product_ad",
+    "order_id": "ord_s14",
+    "product_id": "prd_fruitbox",
+    "vendor_id": "ven_green",
+    "buyer_display_name": "Fatima S.",
+    "product_title": "Seasonal Organic Fruit Box",
+    "product_image_url": "https://images.unsplash.com/photo-1610832958506-aa56368176cf?w=800&q=75&auto=format&fit=crop",
+    "price_inr": 699,
+    "message": "Fatima S. just bought Seasonal Organic Fruit Box (₹699) from GreenNest Organics!",
+    "read_by_user_ids": [
+      "usr_c01",
+      "usr_c03",
+      "usr_c04",
+      "usr_c06",
+      "usr_c07",
+      "usr_c09",
+      "usr_c10"
+    ],
+    "clicked_by_user_ids": [
+      "usr_c01",
+      "usr_c07"
+    ],
+    "created_at": "2026-12-15T06:30:00.000Z"
+  },
+  {
+    "id": "notif_009",
+    "recipient_user_id": "all_locality_users",
+    "locality_id": "loc_hsr_s2",
+    "type": "order_product_ad",
+    "order_id": "ord_s16",
+    "product_id": "prd_earbuds",
+    "vendor_id": "ven_tech",
+    "buyer_display_name": "A neighbour in Sector 2",
+    "product_title": "PocketPods Wireless Earbuds",
+    "product_image_url": "https://images.unsplash.com/photo-1606220588913-b3aacb4d2f46?w=800&q=75&auto=format&fit=crop",
+    "price_inr": 1499,
+    "message": "A neighbour in Sector 2 just bought PocketPods Wireless Earbuds (₹1,499) from Sector Two Tech Hub!",
+    "read_by_user_ids": [
+      "usr_c02",
+      "usr_c03",
+      "usr_c05",
+      "usr_c06",
+      "usr_c09",
+      "usr_c10",
+      "usr_c12"
+    ],
+    "clicked_by_user_ids": [
+      "usr_c06"
+    ],
+    "created_at": "2026-12-15T22:30:00.000Z"
+  },
+  {
+    "id": "notif_010",
+    "recipient_user_id": "all_locality_users",
+    "locality_id": "loc_hsr_s2",
+    "type": "order_product_ad",
+    "order_id": "ord_s08",
+    "product_id": "prd_milk",
+    "vendor_id": "ven_fresh",
+    "buyer_display_name": "Priya N.",
+    "product_title": "Farm Fresh Toned Milk",
+    "product_image_url": "https://images.unsplash.com/photo-1550583724-b2692b85b150?w=800&q=75&auto=format&fit=crop",
+    "price_inr": 62,
+    "message": "Priya N. just bought Farm Fresh Toned Milk (₹62) from HSR Fresh Basket!",
+    "read_by_user_ids": [
+      "usr_c01",
+      "usr_c02",
+      "usr_c05",
+      "usr_c06",
+      "usr_c08",
+      "usr_c09",
+      "usr_c11",
+      "usr_c12"
+    ],
+    "clicked_by_user_ids": [
+      "usr_c05",
+      "usr_c11"
+    ],
+    "created_at": "2026-12-16T03:30:00.000Z"
+  },
+  {
+    "id": "notif_011",
+    "recipient_user_id": "all_locality_users",
+    "locality_id": "loc_hsr_s2",
+    "type": "order_product_ad",
+    "order_id": "ord_s03",
+    "product_id": "prd_coldbrew",
+    "vendor_id": "ven_brew",
+    "buyer_display_name": "A neighbour in Sector 2",
+    "product_title": "Cold Brew Coffee Bottle",
+    "product_image_url": "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=800&q=75&auto=format&fit=crop",
+    "price_inr": 180,
+    "message": "A neighbour in Sector 2 just bought Cold Brew Coffee Bottle (₹180) from Urban Brew Corner!",
+    "read_by_user_ids": [
+      "usr_c01",
+      "usr_c03",
+      "usr_c04",
+      "usr_c06",
+      "usr_c07",
+      "usr_c09",
+      "usr_c10"
+    ],
+    "clicked_by_user_ids": [
+      "usr_c03",
+      "usr_c09"
+    ],
+    "created_at": "2026-12-16T08:30:00.000Z"
+  },
+  {
+    "id": "notif_012",
+    "recipient_user_id": "all_locality_users",
+    "locality_id": "loc_hsr_s2",
+    "type": "order_product_ad",
+    "order_id": "ord_s22",
+    "product_id": "prd_raingrip",
+    "vendor_id": "ven_foot",
+    "buyer_display_name": "A neighbour in Sector 2",
+    "product_title": "RainGrip Waterproof Sandals",
+    "product_image_url": "https://images.unsplash.com/photo-1562273138-f46be4ebdf33?w=800&q=75&auto=format&fit=crop",
+    "price_inr": 999,
+    "message": "A neighbour in Sector 2 just bought RainGrip Waterproof Sandals (₹999) from HSR Footwear Studio!",
+    "read_by_user_ids": [
+      "usr_c02",
+      "usr_c03",
+      "usr_c05",
+      "usr_c06",
+      "usr_c09",
+      "usr_c10",
+      "usr_c12"
+    ],
+    "clicked_by_user_ids": [
+      "usr_c02",
+      "usr_c09"
+    ],
+    "created_at": "2026-12-16T14:30:00.000Z"
+  },
+  {
+    "id": "notif_013",
+    "recipient_user_id": "all_locality_users",
+    "locality_id": "loc_hsr_s2",
+    "type": "order_product_ad",
+    "order_id": "ord_s10",
+    "product_id": "prd_beans",
+    "vendor_id": "ven_brew",
+    "buyer_display_name": "A neighbour in Sector 2",
+    "product_title": "Chikmagalur Filter Coffee Beans",
+    "product_image_url": "https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=800&q=75&auto=format&fit=crop",
+    "price_inr": 320,
+    "message": "A neighbour in Sector 2 just bought Chikmagalur Filter Coffee Beans (₹320) from Urban Brew Corner!",
+    "read_by_user_ids": [
+      "usr_c01",
+      "usr_c02",
+      "usr_c04",
+      "usr_c05",
+      "usr_c07",
+      "usr_c08",
+      "usr_c10",
+      "usr_c11"
+    ],
+    "clicked_by_user_ids": [
+      "usr_c05",
+      "usr_c11"
+    ],
+    "created_at": "2026-12-16T18:30:00.000Z"
+  },
+  {
+    "id": "notif_014",
+    "recipient_user_id": "all_locality_users",
+    "locality_id": "loc_hsr_s2",
+    "type": "order_product_ad",
+    "order_id": "ord_s19",
+    "product_id": "prd_spray",
+    "vendor_id": "ven_home",
+    "buyer_display_name": "A neighbour in Sector 2",
+    "product_title": "Citrus Multi-Surface Cleaner",
+    "product_image_url": "https://images.unsplash.com/photo-1563453392212-326f5e854473?w=800&q=75&auto=format&fit=crop",
+    "price_inr": 149,
+    "message": "A neighbour in Sector 2 just bought Citrus Multi-Surface Cleaner (₹149) from Namma Home Store!",
+    "read_by_user_ids": [
+      "usr_c01",
+      "usr_c03",
+      "usr_c04",
+      "usr_c07",
+      "usr_c08",
+      "usr_c10",
+      "usr_c11"
+    ],
+    "clicked_by_user_ids": [
+      "usr_c04",
+      "usr_c11"
+    ],
+    "created_at": "2026-12-16T20:30:00.000Z"
+  },
+  {
+    "id": "notif_015",
+    "recipient_user_id": "all_locality_users",
+    "locality_id": "loc_hsr_s2",
+    "type": "order_product_ad",
+    "order_id": "ord_s13",
+    "product_id": "prd_fruitbox",
+    "vendor_id": "ven_green",
+    "buyer_display_name": "A neighbour in Sector 2",
+    "product_title": "Seasonal Organic Fruit Box",
+    "product_image_url": "https://images.unsplash.com/photo-1610832958506-aa56368176cf?w=800&q=75&auto=format&fit=crop",
+    "price_inr": 699,
+    "message": "A neighbour in Sector 2 just bought Seasonal Organic Fruit Box (₹699) from GreenNest Organics!",
+    "read_by_user_ids": [
+      "usr_c02",
+      "usr_c03",
+      "usr_c06",
+      "usr_c07",
+      "usr_c09",
+      "usr_c10",
+      "usr_c12"
+    ],
+    "clicked_by_user_ids": [
+      "usr_c03",
+      "usr_c10"
+    ],
+    "created_at": "2026-12-17T02:30:00.000Z"
+  },
+  {
+    "id": "notif_016",
+    "recipient_user_id": "all_locality_users",
+    "locality_id": "loc_hsr_s2",
+    "type": "order_product_ad",
+    "order_id": "ord_s02",
+    "product_id": "prd_coldbrew",
+    "vendor_id": "ven_brew",
+    "buyer_display_name": "Sneha K.",
+    "product_title": "Cold Brew Coffee Bottle",
+    "product_image_url": "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=800&q=75&auto=format&fit=crop",
+    "price_inr": 180,
+    "message": "Sneha K. just bought Cold Brew Coffee Bottle (₹180) from Urban Brew Corner!",
+    "read_by_user_ids": [
+      "usr_c01",
+      "usr_c02",
+      "usr_c04",
+      "usr_c05",
+      "usr_c08",
+      "usr_c09",
+      "usr_c11",
+      "usr_c12"
+    ],
+    "clicked_by_user_ids": [
+      "usr_c01",
+      "usr_c08"
+    ],
+    "created_at": "2026-12-17T10:30:00.000Z"
+  },
+  {
+    "id": "notif_017",
+    "recipient_user_id": "all_locality_users",
+    "locality_id": "loc_hsr_s2",
+    "type": "order_product_ad",
+    "order_id": "ord_s15",
+    "product_id": "prd_earbuds",
+    "vendor_id": "ven_tech",
+    "buyer_display_name": "A neighbour in Sector 2",
+    "product_title": "PocketPods Wireless Earbuds",
+    "product_image_url": "https://images.unsplash.com/photo-1606220588913-b3aacb4d2f46?w=800&q=75&auto=format&fit=crop",
+    "price_inr": 1499,
+    "message": "A neighbour in Sector 2 just bought PocketPods Wireless Earbuds (₹1,499) from Sector Two Tech Hub!",
+    "read_by_user_ids": [
+      "usr_c01",
+      "usr_c03",
+      "usr_c04",
+      "usr_c07",
+      "usr_c08",
+      "usr_c10",
+      "usr_c11"
+    ],
+    "clicked_by_user_ids": [
+      "usr_c07"
+    ],
+    "created_at": "2026-12-17T20:30:00.000Z"
+  },
+  {
+    "id": "notif_018",
+    "recipient_user_id": "all_locality_users",
+    "locality_id": "loc_hsr_s2",
+    "type": "order_product_ad",
+    "order_id": "ord_s07",
+    "product_id": "prd_milk",
+    "vendor_id": "ven_fresh",
+    "buyer_display_name": "A neighbour in Sector 2",
+    "product_title": "Farm Fresh Toned Milk",
+    "product_image_url": "https://images.unsplash.com/photo-1550583724-b2692b85b150?w=800&q=75&auto=format&fit=crop",
+    "price_inr": 62,
+    "message": "A neighbour in Sector 2 just bought Farm Fresh Toned Milk (₹62) from HSR Fresh Basket!",
+    "read_by_user_ids": [
+      "usr_c02",
+      "usr_c03",
+      "usr_c05",
+      "usr_c06",
+      "usr_c08",
+      "usr_c09",
+      "usr_c12"
+    ],
+    "clicked_by_user_ids": [
+      "usr_c05",
+      "usr_c12"
+    ],
+    "created_at": "2026-12-18T00:30:00.000Z"
+  },
+  {
+    "id": "notif_019",
+    "recipient_user_id": "all_locality_users",
+    "locality_id": "loc_hsr_s2",
+    "type": "order_product_ad",
+    "order_id": "ord_s09",
+    "product_id": "prd_beans",
+    "vendor_id": "ven_brew",
+    "buyer_display_name": "Sneha K.",
+    "product_title": "Chikmagalur Filter Coffee Beans",
+    "product_image_url": "https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=800&q=75&auto=format&fit=crop",
+    "price_inr": 320,
+    "message": "Sneha K. just bought Chikmagalur Filter Coffee Beans (₹320) from Urban Brew Corner!",
+    "read_by_user_ids": [
+      "usr_c01",
+      "usr_c02",
+      "usr_c04",
+      "usr_c05",
+      "usr_c08",
+      "usr_c09",
+      "usr_c11",
+      "usr_c12"
+    ],
+    "clicked_by_user_ids": [
+      "usr_c02",
+      "usr_c09"
+    ],
+    "created_at": "2026-12-18T04:30:00.000Z"
+  },
+  {
+    "id": "notif_020",
+    "recipient_user_id": "all_locality_users",
+    "locality_id": "loc_hsr_s2",
+    "type": "order_product_ad",
+    "order_id": "ord_s21",
+    "product_id": "prd_raingrip",
+    "vendor_id": "ven_foot",
+    "buyer_display_name": "A neighbour in Sector 2",
+    "product_title": "RainGrip Waterproof Sandals",
+    "product_image_url": "https://images.unsplash.com/photo-1562273138-f46be4ebdf33?w=800&q=75&auto=format&fit=crop",
+    "price_inr": 999,
+    "message": "A neighbour in Sector 2 just bought RainGrip Waterproof Sandals (₹999) from HSR Footwear Studio!",
+    "read_by_user_ids": [
+      "usr_c01",
+      "usr_c03",
+      "usr_c04",
+      "usr_c07",
+      "usr_c08",
+      "usr_c10",
+      "usr_c11"
+    ],
+    "clicked_by_user_ids": [
+      "usr_c01",
+      "usr_c08"
+    ],
+    "created_at": "2026-12-18T08:30:00.000Z"
+  },
+  {
+    "id": "notif_021",
+    "recipient_user_id": "all_locality_users",
+    "locality_id": "loc_hsr_s2",
+    "type": "order_product_ad",
+    "order_id": "ord_s01",
+    "product_id": "prd_coldbrew",
+    "vendor_id": "ven_brew",
+    "buyer_display_name": "Rahul M.",
+    "product_title": "Cold Brew Coffee Bottle",
+    "product_image_url": "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=800&q=75&auto=format&fit=crop",
+    "price_inr": 180,
+    "message": "Rahul M. just bought Cold Brew Coffee Bottle (₹180) from Urban Brew Corner!",
+    "read_by_user_ids": [
+      "usr_c03",
+      "usr_c04",
+      "usr_c06",
+      "usr_c07",
+      "usr_c09",
+      "usr_c10",
+      "usr_c12"
+    ],
+    "clicked_by_user_ids": [
+      "usr_c07"
+    ],
+    "created_at": "2026-12-18T10:30:00.000Z"
+  },
+  {
+    "id": "notif_022",
+    "recipient_user_id": "all_locality_users",
+    "locality_id": "loc_hsr_s2",
+    "type": "order_product_ad",
+    "order_id": "ord_s12",
+    "product_id": "prd_fruitbox",
+    "vendor_id": "ven_green",
+    "buyer_display_name": "Priya N.",
+    "product_title": "Seasonal Organic Fruit Box",
+    "product_image_url": "https://images.unsplash.com/photo-1610832958506-aa56368176cf?w=800&q=75&auto=format&fit=crop",
+    "price_inr": 699,
+    "message": "Priya N. just bought Seasonal Organic Fruit Box (₹699) from GreenNest Organics!",
+    "read_by_user_ids": [
+      "usr_c01",
+      "usr_c02",
+      "usr_c05",
+      "usr_c06",
+      "usr_c08",
+      "usr_c09",
+      "usr_c11",
+      "usr_c12"
+    ],
+    "clicked_by_user_ids": [
+      "usr_c05",
+      "usr_c11"
+    ],
+    "created_at": "2026-12-18T15:30:00.000Z"
+  },
+  {
+    "id": "notif_023",
+    "recipient_user_id": "all_locality_users",
+    "locality_id": "loc_hsr_s2",
+    "type": "order_product_ad",
+    "order_id": "ord_s18",
+    "product_id": "prd_spray",
+    "vendor_id": "ven_home",
+    "buyer_display_name": "A neighbour in Sector 2",
+    "product_title": "Citrus Multi-Surface Cleaner",
+    "product_image_url": "https://images.unsplash.com/photo-1563453392212-326f5e854473?w=800&q=75&auto=format&fit=crop",
+    "price_inr": 149,
+    "message": "A neighbour in Sector 2 just bought Citrus Multi-Surface Cleaner (₹149) from Namma Home Store!",
+    "read_by_user_ids": [
+      "usr_c01",
+      "usr_c03",
+      "usr_c04",
+      "usr_c06",
+      "usr_c07",
+      "usr_c09",
+      "usr_c11"
+    ],
+    "clicked_by_user_ids": [
+      "usr_c03",
+      "usr_c09"
+    ],
+    "created_at": "2026-12-18T18:30:00.000Z"
+  },
+  {
+    "id": "notif_024",
+    "recipient_user_id": "all_locality_users",
+    "locality_id": "loc_hsr_s2",
+    "type": "order_product_ad",
+    "order_id": "ord_s06",
+    "product_id": "prd_milk",
+    "vendor_id": "ven_fresh",
+    "buyer_display_name": "Fatima S.",
+    "product_title": "Farm Fresh Toned Milk",
+    "product_image_url": "https://images.unsplash.com/photo-1550583724-b2692b85b150?w=800&q=75&auto=format&fit=crop",
+    "price_inr": 62,
+    "message": "Fatima S. just bought Farm Fresh Toned Milk (₹62) from HSR Fresh Basket!",
+    "read_by_user_ids": [
+      "usr_c02",
+      "usr_c03",
+      "usr_c05",
+      "usr_c06",
+      "usr_c08",
+      "usr_c09",
+      "usr_c12"
+    ],
+    "clicked_by_user_ids": [
+      "usr_c02",
+      "usr_c08"
+    ],
+    "created_at": "2026-12-18T21:30:00.000Z"
+  }
+]

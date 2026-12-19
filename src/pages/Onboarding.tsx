@@ -8,6 +8,7 @@ import type { User, Vendor } from "../types";
 import { DemoBanner, Logo } from "../components/layout";
 import { Field, Spinner, Toggle } from "../components/ui";
 import { MediaPicker, ShopForm, emptyShop } from "../components/forms";
+import { VoiceHintChip } from "../components/VoiceHintChip";
 
 type Me = { user: User; vendor: Vendor | null };
 
@@ -34,6 +35,7 @@ export default function Onboarding() {
       <DemoBanner />
       <div className="mx-auto max-w-2xl px-4 py-8">
         <Logo />
+        <VoiceHintChip className="mt-3" />
         {error && <p role="alert" className="mt-6 rounded-xl bg-red-50 px-4 py-3 text-sm font-semibold text-red-800">{error}</p>}
         {!user.role && <RoleStep busy={busy} preferVendor={params.get("role") === "vendor"} onPick={(role) => run(() => api<Me>("/auth/role", { body: { role } }))} />}
         {user.role === "customer" && (
@@ -125,7 +127,7 @@ function CustomerStep({ user, busy, onSubmit }: { user: User; busy: boolean; onS
         <h2 className="font-bold">4. Privacy</h2>
         <p className="mt-1 text-xs muted">Everything optional is off by default. Change it any time in your profile.</p>
         <div className="mt-2 divide-y divide-cream-200">
-          <Toggle label="Pre-tick “share to community” at checkout" description="Your purchase only ever counts anonymously, toward a total that shows once 3 or more neighbours buy. You still confirm each time." checked={privacy.share_purchases_to_feed} onChange={(v) => setPrivacy({ ...privacy, share_purchases_to_feed: v })} />
+          <Toggle label="Pre-tick “share to community” at checkout" description="Shared purchases send neighbours a live alert (“A neighbour in Sector 2 just bought…”) and count toward totals shown once 3 or more buy. Your name stays hidden unless you choose to show it. You still confirm each time." checked={privacy.share_purchases_to_feed} onChange={(v) => setPrivacy({ ...privacy, share_purchases_to_feed: v })} />
           <Toggle label="Show my first name on my posts" description="Otherwise posts show “A neighbour in Sector 2”." checked={privacy.show_name_on_posts} onChange={(v) => setPrivacy({ ...privacy, show_name_on_posts: v })} />
           <Toggle label="People Like Me suggestions" description="Use my interests for anonymous recommendations based on neighbours who share them." checked={privacy.allow_people_like_me} onChange={(v) => setPrivacy({ ...privacy, allow_people_like_me: v })} />
         </div>

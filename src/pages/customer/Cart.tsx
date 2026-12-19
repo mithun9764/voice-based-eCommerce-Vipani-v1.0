@@ -84,8 +84,8 @@ export default function Cart() {
         <label className="flex cursor-pointer gap-3 rounded-2xl border border-cream-300 bg-white p-3">
           <input type="checkbox" className="mt-0.5 h-4 w-4 accent-brand-700" checked={share} onChange={(e) => setShare(e.target.checked)} />
           <span className="text-sm">
-            <span className="font-semibold">Count this purchase in Sector 2 trends</span>
-            <span className="mt-0.5 block text-xs muted">Anonymous: adds to a “neighbours bought this” total, shown only once 3 or more people buy. Never shows your name, and it isn't a recommendation. You can withdraw any time.</span>
+            <span className="font-semibold">Share this purchase with Sector 2</span>
+            <span className="mt-0.5 block text-xs muted">Neighbours get a live alert like “A neighbour in Sector 2 just bought…”, and it adds to a “neighbours bought this” total shown once 3 or more people buy. Your first name appears only if you turned that on in Profile. You can withdraw any time.</span>
           </span>
         </label>
 
@@ -108,7 +108,7 @@ export default function Cart() {
           {cart.lines.map((l) => <li key={l.product_id} className="flex justify-between gap-3"><span>{l.qty} × {l.name}</span><span className="tabular-nums">{formatInr(l.qty * l.price_inr)}</span></li>)}
         </ul>
         <p className="mt-3 flex items-center gap-2 text-sm">
-          {share ? <><TrendingUp className="h-4 w-4 text-brand-700" /> Counts anonymously toward Sector 2 trends</> : <><ShieldCheck className="h-4 w-4 text-ink-500" /> Kept private, not counted in trends</>}
+          {share ? <><TrendingUp className="h-4 w-4 text-brand-700" /> Shared with Sector 2 (live alert + trends)</> : <><ShieldCheck className="h-4 w-4 text-ink-500" /> Kept private: no alert, not counted in trends</>}
         </p>
         {error && <p role="alert" className="mt-3 rounded-xl bg-red-50 px-3 py-2 text-sm font-semibold text-red-800">{error}</p>}
       </Modal>
@@ -134,7 +134,7 @@ function Success({ result, shared, onDone }: { result: CheckoutResult; shared: b
         </div>
       )}
       {shared && revealed.length === 0 && (
-        <p className="flex items-center justify-center gap-2 text-xs muted"><Info className="h-3.5 w-3.5" /> Your purchase was counted anonymously toward Sector 2 trends.</p>
+        <p className="flex items-center justify-center gap-2 text-xs muted"><Info className="h-3.5 w-3.5" /> Your purchase was shared with Sector 2 neighbours and counted toward trends.</p>
       )}
       <div className="flex justify-center gap-2">
         <button className="btn btn-primary" onClick={onDone}>View my orders</button>

@@ -9,6 +9,7 @@ import type { ProductDetailView, ReviewView } from "../../types";
 import { PostCard } from "../../components/commerce";
 import { EmptyState, ErrorState, Img, Price, QtyStepper, Spinner, Stars } from "../../components/ui";
 import { timeAgo } from "../../utils/api";
+import { VoiceHintChip } from "../../components/VoiceHintChip";
 
 export default function ProductDetail() {
   const { id } = useParams();
@@ -45,7 +46,7 @@ export default function ProductDetail() {
           <Price value={p.price_inr} mrp={p.mrp_inr} className="mt-4 text-2xl" />
           <p className="mt-4 leading-relaxed text-ink-700">{p.description}</p>
 
-          <div className={`mt-5 rounded-2xl border p-4 ${p.purchase_stats.shown ? "border-brand-200 bg-brand-50" : "border-cream-300 bg-cream-50"}`}>
+          <div data-voice-target="neighbour-proof" className={`mt-5 rounded-2xl border p-4 ${p.purchase_stats.shown ? "border-brand-200 bg-brand-50" : "border-cream-300 bg-cream-50"}`}>
             {p.purchase_stats.shown ? (
               <p className="flex items-start gap-2 text-sm font-semibold text-brand-800">
                 <Users className="mt-0.5 h-4 w-4 shrink-0" />
@@ -60,7 +61,7 @@ export default function ProductDetail() {
 
           <div className="mt-5 flex flex-wrap items-center gap-3">
             <QtyStepper value={qty} onChange={setQty} max={Math.max(1, Math.min(10, p.stock))} />
-            <span className={`text-sm font-semibold ${out ? "text-red-700" : p.stock <= 5 ? "text-saffron-700" : "text-brand-700"}`}>
+            <span data-voice-target="stock-status" className={`text-sm font-semibold ${out ? "text-red-700" : p.stock <= 5 ? "text-saffron-700" : "text-brand-700"}`}>
               {out ? "Out of stock" : p.stock <= 5 ? `Only ${p.stock} left` : `${p.stock} in stock`}
             </span>
           </div>
@@ -92,7 +93,8 @@ export default function ProductDetail() {
       )}
 
       <section id="experiences" className="scroll-mt-28">
-        <h2 className="section-title mb-3">Neighbour experiences</h2>
+        <h2 className="section-title">Neighbour experiences</h2>
+        <VoiceHintChip hints={["Play the top video review", "Post this purchase to the locality feed"]} className="mb-3 mt-1" />
         {p.ugc.length === 0 ? <EmptyState title="No posts yet" body="Bought this? Share a photo or short video so neighbours can see it in real life." /> : (
           <div className="grid gap-4 md:grid-cols-2">{p.ugc.map((u) => <PostCard key={u.id} post={u} />)}</div>
         )}
@@ -113,8 +115,9 @@ export default function ProductDetail() {
         </section>
       )}
 
-      <section id="reviews" className="scroll-mt-28">
-        <h2 className="section-title mb-3">Verified reviews</h2>
+      <section id="reviews" data-voice-target="reviews" className="scroll-mt-28">
+        <h2 className="section-title">Verified reviews</h2>
+        <VoiceHintChip hints={["Who liked or reviewed this near me?", "Give a 5-star review saying the packaging was great"]} className="mb-3 mt-1" />
         {p.reviews.length === 0 ? <EmptyState title="No reviews yet" body="Only neighbours who bought this product can review it." /> : (
           <div className="grid gap-3 md:grid-cols-2">{p.reviews.map((r) => <ReviewCard key={r.id} r={r} />)}</div>
         )}

@@ -12,7 +12,7 @@ export function ProductCard({ p, reason }: { p: ProductCardView; reason?: string
   const toast = useToast();
   const out = p.stock === 0;
   return (
-    <article className="card group flex flex-col overflow-hidden transition hover:shadow-[var(--shadow-lift)]">
+    <article data-voice-target={`product-${p.id}`} className="card group flex flex-col overflow-hidden transition hover:shadow-[var(--shadow-lift)]">
       <Link to={`/product/${p.id}`} className="relative block aspect-square overflow-hidden bg-cream-200" aria-label={`${p.name}, ${p.price_inr} rupees`}>
         <Img src={p.image_url} alt={p.name} label={p.name} className="h-full w-full transition duration-500 group-hover:scale-[1.04]" />
         {p.local_buyers_7d > 0 && (
@@ -60,7 +60,7 @@ export function ProofCard({ ad }: { ad: FeedAdView }) {
   const nav = useNavigate();
   const p = ad.product;
   return (
-    <article ref={ref} className="@container card overflow-hidden border-brand-200" aria-label={`Trending: ${p.name}`}>
+    <article ref={ref} data-voice-target={`ad-${ad.id}`} className="@container card overflow-hidden border-brand-200" aria-label={`Trending: ${p.name}`}>
       <div className="flex items-center justify-between gap-2 bg-brand-800 px-4 py-2.5 text-white">
         <span className="flex items-center gap-2 text-sm font-semibold"><TrendingUp className="h-4 w-4" /> {ad.headline}</span>
         <span className="hidden text-[10px] font-semibold uppercase tracking-wider opacity-80 @md:inline" title="Generated from consented, completed neighbour purchases. Not a paid placement.">Organic · from real purchases</span>
@@ -95,7 +95,7 @@ export function ProofCard({ ad }: { ad: FeedAdView }) {
 
 export function PostCard({ post }: { post: UgcPostView }) {
   return (
-    <article className="card overflow-hidden">
+    <article data-voice-target={`post-${post.id}`} className="card overflow-hidden">
       <header className="flex items-center gap-3 px-4 pt-4">
         <Avatar name={post.author_name} src={post.author_avatar} />
         <div className="min-w-0 flex-1">

@@ -3,11 +3,14 @@ import { Router } from "express";
 import multer from "multer";
 import fs from "node:fs";
 import path from "node:path";
+import { Readable } from "node:stream";
+import type { ReadableStream as NodeWebStream } from "node:stream/web";
 import type { Container } from "../../processors";
 import type { ElevenLabsService } from "../elevenlabs";
-import { actorOf, requireAuth } from "../middleware/auth";
+import { requireAuth } from "../middleware/auth";
 import { rateLimit } from "../middleware/security";
 import { AppError, badRequest } from "../../utils/errors";
+import type { NextFunction, Request, Response } from "express";
 import { newId } from "../../utils/ids";
 
 const IMAGE_TYPES: Record<string, string> = { "image/jpeg": ".jpg", "image/png": ".png", "image/webp": ".webp", "image/gif": ".gif" };
@@ -34,10 +37,45 @@ export function mediaRoutes(c: Container, eleven: ElevenLabsService, uploadsDir:
   /* ----- voice ----- */
   r.get("/voice/status", (_req, res) => res.json(eleven.status()));
 
-  r.post("/voice/intent", rateLimit({ windowMs: 60_000, max: 40 }), async (req, res) => {
-    const transcript = req.body?.transcript;
-    if (typeof transcript !== "string") throw badRequest("transcript is required.");
-    res.json(await c.voice.handle(transcript, actorOf(req), req.body?.lang));
+  const guestSpeakLimit = rateLimit({ windowMs: 60_000, max: 12 });
+  const speakLimit = rateLimit({ windowMs: 60_000, max: 60 });
+  const guestsStricter = (req: Request, res: Response, next: NextFunction) => (req.auth ? next() : guestSpeakLimit(req, res, next));
+
+  /**
+   * Role-aware voice command router. Identity and role come from the session cookie,
+   * never from the body; the client only describes where it is (route, product, cart).
+   */
+  r.post("/voice/intent", rateLimit({ windowMs: 60_000, max: 60 }), async (req, res) => {
+    const b = req.body ?? {};
+    const user = req.auth?.user ?? null;
+    res.json(await c.voice.handleTurn(
+      { transcript: b.transcript, current_route: b.current_route, active_product_id: b.active_product_id, lang: b.lang, confirm_token: b.confirm_token, cart: b.cart },
+      user,
+      user ? `user:${user.id}` : `guest:${req.ip}`,
+    ));
+  });
+
+  /**
+   * ElevenLabs text-to-speech, streamed as audio/mpeg. The API key stays on the server.
+   * 503 = not configured, 429 = rate-limited: the browser then falls back to speechSynthesis.
+   */
+  r.post("/voice/speak", speakLimit, guestsStricter, async (req, res) => {
+    const text = req.body?.text;
+    if (typeof text !== "string" || !text.trim()) throw badRequest("text is required.");
+    if (text.length > (req.auth ? 600 : 300)) throw badRequest("That reply is too long to speak.");
+    const voice = eleven.resolveVoice(req.body?.voice_id, req.auth?.user.role ?? null);
+    const out = await eleven.openSpeech(text, voice);
+    res.setHeader("Content-Type", "audio/mpeg");
+    res.setHeader("Cache-Control", "no-store");
+    res.setHeader("X-Voice-Source", "elevenlabs");
+    if ("cached" in out) return void res.end(out.cached);
+    const chunks: Buffer[] = [];
+    const audio = Readable.fromWeb(out.stream as unknown as NodeWebStream<Uint8Array>);
+    audio.on("data", (chunk: Buffer) => chunks.push(Buffer.from(chunk)));
+    audio.on("end", () => out.remember(Buffer.concat(chunks)));
+    audio.on("error", (e) => { console.warn("[elevenlabs] stream interrupted:", e.message); res.destroy(e); });
+    res.on("close", () => { if (!res.writableFinished) audio.destroy(); });
+    audio.pipe(res);
   });
 
   r.post("/voice/tts", requireAuth, rateLimit({ windowMs: 60_000, max: 20 }), async (req, res) => {

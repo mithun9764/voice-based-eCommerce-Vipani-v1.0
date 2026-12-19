@@ -1,235 +1,173 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { Braces, Keyboard, Loader2, Mic, Send, ShoppingBag, Square, Volume2, VolumeX } from "lucide-react";
-import { api, ApiError, newIdempotencyKey } from "../../utils/api";
-import { formatInr } from "../../utils/catalog";
+import { Check, KeyRound, Mic, MicOff, Send, Square, Volume2 } from "lucide-react";
 import { useAuth } from "../../hooks/useAuth";
-import { useCart } from "../../hooks/useCart";
-import { useToast } from "../../hooks/useToast";
-import { useSpeech, type VoiceLang } from "../../hooks/useSpeech";
-import type { VoiceResponse } from "../../types";
+import { useVoice, type VoiceLang } from "../../hooks/useVoice";
+import { formatInr } from "../../utils/catalog";
+import { hintsFor, type HintRole } from "../../utils/voiceHints";
 import { PostCard, ProductCard, ProofCard } from "../../components/commerce";
-import { Img } from "../../components/ui";
+import { Waveform } from "../../components/GlobalVoiceDock";
+import type { VoiceTurnResponse } from "../../types";
 
-type Msg =
-  | { id: number; from: "user"; text: string }
-  | { id: number; from: "bot"; res: VoiceResponse; status?: "pending" | "done" | "cancelled"; note?: string };
-
-const SUGGESTIONS: Record<VoiceLang, string[]> = {
-  en: ["Monsoon footwear under ₹1200", "What's trending in Sector 2?", "Which shops are open now?", "Compare cold brew and filter coffee", "How many neighbours bought RainGrip sandals?", "Show videos from neighbours", "Buy RainGrip sandals", "Reorder my last order"],
-  hi: ["1200 से कम चप्पल दिखाओ", "सेक्टर 2 में ट्रेंडिंग क्या है?", "अभी खुली दुकानें", "दूध खरीदो", "दोबारा ऑर्डर करो"],
-  kn: ["ಕಾಫಿ ಟ್ರೆಂಡಿಂಗ್", "ಈಗ ತೆರೆದ ಅಂಗಡಿಗಳು", "1200 ರೂಪಾಯಿ ಒಳಗೆ ಚಪ್ಪಲಿ", "ಹಾಲು ಖರೀದಿಸು", "ಮತ್ತೆ ಆರ್ಡರ್"],
-};
 const LANGS: Array<[VoiceLang, string]> = [["en", "English"], ["hi", "हिन्दी"], ["kn", "ಕನ್ನಡ"]];
-const YES = /^(yes|yeah|yep|confirm|confirmed|place (the )?order|go ahead|ok(ay)?|haan|ha|हाँ|हां|कन्फर्म|ಹೌದು|ಕನ್ಫರ್ಮ್|sari|ಸರಿ)\b/i;
-const NO = /^(no|nope|cancel|stop|nahi|नहीं|रद्द|ಬೇಡ|ಇಲ್ಲ)\b/i;
+const NATIVE: Partial<Record<VoiceLang, string[]>> = {
+  hi: ["1200 से कम चप्पल दिखाओ", "सेक्टर 2 में ट्रेंडिंग क्या है?", "अभी खुली दुकानें", "दोबारा ऑर्डर करो"],
+  kn: ["ಕಾಫಿ ಟ್ರೆಂಡಿಂಗ್", "ಈಗ ತೆರೆದ ಅಂಗಡಿಗಳು", "1200 ರೂಪಾಯಿ ಒಳಗೆ ಚಪ್ಪಲಿ", "ಮತ್ತೆ ಆರ್ಡರ್"],
+};
 
-export default function Voice() {
-  const { user } = useAuth();
-  const cart = useCart();
-  const toast = useToast();
-  const [params] = useSearchParams();
-  const [lang, setLang] = useState<VoiceLang>("en");
-  const [text, setText] = useState("");
-  const [msgs, setMsgs] = useState<Msg[]>([]);
-  const [busy, setBusy] = useState(false);
-  const [mute, setMute] = useState(false);
-  const [share, setShare] = useState(user?.privacy.share_purchases_to_feed ?? false);
-  const speech = useSpeech(lang, Boolean(user));
-  const endRef = useRef<HTMLDivElement>(null);
-  const seq = useRef(0);
-  const asked = useRef(false);
-
-  useEffect(() => { endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" }); }, [msgs, busy]);
-
-  const pending = [...msgs].reverse().find((m): m is Extract<Msg, { from: "bot" }> => m.from === "bot" && m.status === "pending");
-
-  const say = (t: string) => { if (!mute) void speech.speak(t); };
-  const update = (id: number, patch: Partial<Extract<Msg, { from: "bot" }>>) =>
-    setMsgs((all) => all.map((m) => (m.id === id && m.from === "bot" ? { ...m, ...patch } : m)));
-
-  const confirmPurchase = async (m: Extract<Msg, { from: "bot" }>) => {
-    const a = m.res.action!;
-    setBusy(true);
-    try {
-      const key = newIdempotencyKey();
-      const orderId = m.res.orders?.[0]?.id;
-      const body = { qty: a.qty, share_to_feed: share, confirm: true, idempotency_key: key };
-      const r = a.channel === "reorder" && orderId
-        ? await api<{ total_inr: number; ad_updates: Array<{ became_visible: boolean }> }>(`/orders/${orderId}/reorder`, { body })
-        : await api<{ total_inr: number; ad_updates: Array<{ became_visible: boolean }> }>("/orders", { body: { ...body, product_id: a.product.id, channel: "voice" } });
-      const note = `Done! Your demo order for ${a.qty} × ${a.product.name} (${formatInr(r.total_inr)}) is confirmed.` +
-        (r.ad_updates.some((u) => u.became_visible) ? " Your purchase just made it a Sector 2 trending card." : "");
-      update(m.id, { status: "done", note });
-      say(note);
-    } catch (e) {
-      const note = (e as ApiError).message;
-      update(m.id, { status: "cancelled", note });
-      say(note);
-    } finally { setBusy(false); }
-  };
-
-  const ask = async (raw: string) => {
-    const t = raw.trim();
-    if (!t || busy) return;
-    setText("");
-    speech.setError(null);
-    setMsgs((m) => [...m, { id: ++seq.current, from: "user", text: t }]);
-
-    // A spoken yes/no answers the pending confirmation instead of starting a new request.
-    if (pending) {
-      if (YES.test(t)) return void confirmPurchase(pending);
-      if (NO.test(t)) { update(pending.id, { status: "cancelled", note: "Okay, I won't place that order." }); say("Okay, I won't place that order."); return; }
-    }
-
-    setBusy(true);
-    try {
-      const res = await api<VoiceResponse>("/voice/intent", { body: { transcript: t, lang } });
-      const isConfirm = res.action?.type === "confirm_purchase";
-      setMsgs((m) => [...m.map((x) => (x.from === "bot" && x.status === "pending" ? { ...x, status: "cancelled" as const } : x)),
-        { id: ++seq.current, from: "bot", res, status: isConfirm ? "pending" : undefined }]);
-      say(res.reply);
-    } catch (e) {
-      const msg = (e as ApiError).message;
-      setMsgs((m) => [...m, { id: ++seq.current, from: "bot", res: { transcript: t, reply: msg, intent: { intent: "unknown", locality_id: "loc_hsr_s2", language: lang } } }]);
-    } finally { setBusy(false); }
-  };
-
-  useEffect(() => {
-    const q = params.get("q");
-    if (q && !asked.current) { asked.current = true; void ask(q === "reorder" ? "Reorder my last order" : q); }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [params]);
-
-  const listening = speech.status === "listening";
-
+/** "Footwear · under ₹1,200 · open now" — what the assistant understood. */
+function Understood({ r }: { r: VoiceTurnResponse }) {
+  const p = r.data.parsed;
+  const chips = [
+    r.intent.replace(/_/g, " "),
+    p?.category, p?.tags?.join(", "),
+    p?.max_price_inr ? `under ${formatInr(p.max_price_inr)}` : null,
+    p?.open_now ? "open now" : null, p?.qty && p.qty > 1 ? `qty ${p.qty}` : null,
+    r.language !== "en" ? r.language.toUpperCase() : null,
+  ].filter(Boolean);
   return (
-    <div className="mx-auto flex max-w-3xl flex-col gap-4">
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-extrabold md:text-3xl">Vipani voice assistant</h1>
-          <p className="text-sm muted">Ask about real Sector 2 products, shops and trends. Nothing is bought until you confirm.</p>
-        </div>
-        <div className="flex items-center gap-2">
-          <div role="radiogroup" aria-label="Language" className="flex rounded-full bg-cream-200 p-1">
-            {LANGS.map(([l, label]) => (
-              <button key={l} role="radio" aria-checked={lang === l} onClick={() => setLang(l)} className={`rounded-full px-3 py-1 text-xs font-semibold ${lang === l ? "bg-cream-50 shadow-sm" : "text-ink-500"}`}>{label}</button>
-            ))}
-          </div>
-          <button className="btn btn-ghost !p-2" aria-label={mute ? "Turn spoken replies on" : "Mute spoken replies"} aria-pressed={mute} onClick={() => { setMute(!mute); speech.stopSpeaking(); }}>
-            {mute ? <VolumeX className="h-5 w-5" /> : <Volume2 className="h-5 w-5" />}
-          </button>
-        </div>
-      </div>
-
-      <div className="card min-h-[46vh] space-y-4 p-4" aria-live="polite">
-        {msgs.length === 0 && (
-          <div className="py-6 text-center">
-            <p className="text-sm font-semibold">Try asking</p>
-            <div className="mt-3 flex flex-wrap justify-center gap-2">
-              {SUGGESTIONS[lang].map((s) => <button key={s} className="chip" onClick={() => ask(s)}>{s}</button>)}
-            </div>
-            <p className="mt-5 text-xs muted">
-              {speech.supported.eleven ? "Spoken replies by ElevenLabs." : "Spoken replies use your browser's voice."}{" "}
-              {!speech.canListen && "Voice input isn't available in this browser, so type instead."}
-            </p>
-          </div>
-        )}
-        {msgs.map((m) => m.from === "user" ? (
-          <div key={m.id} className="flex justify-end"><p className="max-w-[80%] rounded-2xl rounded-br-md bg-brand-700 px-4 py-2.5 text-sm text-white">{m.text}</p></div>
-        ) : (
-          <BotMessage key={m.id} m={m} busy={busy} share={share} setShare={setShare} signedIn={Boolean(user)}
-            onConfirm={() => confirmPurchase(m)} onCancel={() => update(m.id, { status: "cancelled", note: "Cancelled. Nothing was ordered." })}
-            onAddToCart={() => { const a = m.res.action!; cart.add(a.product, a.qty); toast(`${a.qty} × ${a.product.name} added to cart`); update(m.id, { status: "done", note: "Added to your cart." }); }} />
-        ))}
-        {busy && <p className="flex items-center gap-2 text-sm muted"><Loader2 className="h-4 w-4 animate-spin" /> Thinking…</p>}
-        <div ref={endRef} />
-      </div>
-
-      <div className="sticky bottom-20 z-10 md:bottom-4">
-        {(speech.error || (listening && speech.interim) || speech.status === "transcribing") && (
-          <p className={`mb-2 rounded-xl px-3 py-2 text-sm ${speech.error ? "bg-red-50 font-semibold text-red-800" : "bg-cream-50 text-ink-700"}`} role={speech.error ? "alert" : "status"}>
-            {speech.error ?? (speech.status === "transcribing" ? "Transcribing…" : `“${speech.interim}”`)}
-          </p>
-        )}
-        <form className="card flex items-center gap-2 p-2" onSubmit={(e) => { e.preventDefault(); void ask(text); }}>
-          <button type="button" disabled={!speech.canListen || busy || speech.status === "transcribing"}
-            aria-label={listening ? "Stop listening" : "Start voice input"} aria-pressed={listening}
-            onClick={() => (listening ? speech.stop() : speech.start((t) => void ask(t)))}
-            className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-white transition disabled:bg-ink-300 ${listening ? "mic-live bg-red-600" : "bg-brand-700 hover:bg-brand-800"}`}>
-            {listening ? <Square className="h-5 w-5" /> : <Mic className="h-5 w-5" />}
-          </button>
-          <label className="relative flex-1">
-            <span className="sr-only">Type your request</span>
-            <Keyboard className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-300" />
-            <input className="input !border-transparent !bg-transparent pl-9" value={text} onChange={(e) => setText(e.target.value)}
-              placeholder={pending ? "Say or type “confirm” or “cancel”" : listening ? "Listening…" : "Type or tap the mic"} maxLength={300} />
-          </label>
-          <button className="btn btn-primary !p-3" aria-label="Send" disabled={!text.trim() || busy}><Send className="h-4 w-4" /></button>
-        </form>
-      </div>
+    <div className="mt-1.5 flex flex-wrap gap-1">
+      {chips.map((c) => <span key={c} className="badge bg-cream-200 text-ink-700">{c}</span>)}
+      {r.status === "denied" && <span className="badge bg-red-50 text-red-800">not allowed for your role</span>}
     </div>
   );
 }
 
-function BotMessage({ m, busy, share, setShare, signedIn, onConfirm, onCancel, onAddToCart }: {
-  m: Extract<Msg, { from: "bot" }>; busy: boolean; share: boolean; setShare: (v: boolean) => void; signedIn: boolean;
-  onConfirm: () => void; onCancel: () => void; onAddToCart: () => void;
-}) {
-  const { res } = m;
-  const [showJson, setShowJson] = useState(false);
-  const a = res.action;
-  const products = a ? [] : res.products ?? [];
+/** Full-page view of the same conversation the floating dock uses. */
+export default function Voice() {
+  const v = useVoice();
+  const { user } = useAuth();
+  const [params] = useSearchParams();
+  const [text, setText] = useState("");
+  const asked = useRef(false);
+  const endRef = useRef<HTMLDivElement>(null);
+  const listening = v.status === "listening";
+  const speaking = v.status === "speaking";
+  const role: HintRole = (user?.role as HintRole | null) ?? "guest";
+  const suggestions = [...(NATIVE[v.lang] ?? []), ...hintsFor(role, "/"), ...hintsFor(role, "/product/x").slice(0, 3)];
+
+  useEffect(() => {
+    const q = params.get("q");
+    if (q && !asked.current) { asked.current = true; void v.send(q === "reorder" ? "Reorder my last purchase" : q); }
+  }, [params, v]);
+  useEffect(() => { endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" }); }, [v.entries, v.pending]);
+
   return (
-    <div className="space-y-3">
-      <div className="max-w-[90%] rounded-2xl rounded-bl-md bg-cream-200 px-4 py-2.5 text-sm text-ink-900">{res.reply}</div>
-      {products.length > 0 && <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">{products.slice(0, 6).map((p) => <ProductCard key={p.id} p={p} />)}</div>}
-      {res.vendors && res.vendors.length > 0 && (
-        <div className="grid gap-2 sm:grid-cols-2">
-          {res.vendors.map((v) => (
-            <Link key={v.id} to={`/vendors/${v.id}`} className="flex items-center gap-3 rounded-2xl border border-cream-200 bg-white p-2.5 hover:border-brand-600">
-              <Img src={v.image_url} alt="" className="h-11 w-11 rounded-xl" />
-              <span className="min-w-0 text-sm"><span className="block truncate font-semibold">{v.name}</span>
-                <span className={`text-xs ${v.is_open_now ? "font-semibold text-brand-700" : "muted"}`}>{v.is_open_now ? "Open now" : "Closed"} · {v.opening_hours.open}–{v.opening_hours.close}</span></span>
-            </Link>
+    <div className="mx-auto max-w-3xl space-y-5">
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h1 className="text-2xl font-extrabold md:text-3xl">Talk to Vipani</h1>
+          <p className="text-sm muted">Search, ask neighbours' opinions, review and buy, all hands-free. The voice button follows you on every page.</p>
+        </div>
+        <div className="flex gap-2">
+          <div role="radiogroup" aria-label="Voice mode" className="flex rounded-full bg-cream-200 p-1 text-xs font-semibold">
+            {([["hands_free", "Hands-free"], ["single", "Single-turn"]] as const).map(([m, label]) => (
+              <button key={m} role="radio" aria-checked={v.mode === m} onClick={() => v.setMode(m)}
+                className={`rounded-full px-3 py-1.5 ${v.mode === m ? "bg-white text-ink-900 shadow-sm" : "text-ink-500"}`}>{label}</button>
+            ))}
+          </div>
+          <select aria-label="Language" className="input !w-auto !rounded-full !py-1.5 text-sm" value={v.lang} onChange={(e) => v.setLang(e.target.value as VoiceLang)}>
+            {LANGS.map(([l, label]) => <option key={l} value={l}>{label}</option>)}
+          </select>
+        </div>
+      </div>
+
+      <section className="card flex flex-col items-center gap-3 p-6 text-center">
+        <button
+          onClick={() => (listening ? v.stopListening() : v.startListening())}
+          disabled={!v.canListen}
+          aria-pressed={listening}
+          aria-label={listening ? "Stop listening" : "Start listening"}
+          className={`relative flex h-20 w-20 items-center justify-center rounded-full text-white shadow-[var(--shadow-lift)] transition ${listening ? "bg-saffron-700" : "bg-brand-700 hover:bg-brand-800"} disabled:bg-ink-300`}
+        >
+          {listening && <span className="absolute inset-0 animate-ping rounded-full bg-saffron-500/40" aria-hidden />}
+          {v.canListen ? <Mic className="relative h-9 w-9" /> : <MicOff className="h-8 w-8" />}
+        </button>
+        <Waveform active={listening} speaking={speaking} />
+        <p className="min-h-5 text-sm font-semibold text-ink-700" aria-live="polite">
+          {v.interim || (listening ? "Listening…" : v.status === "thinking" ? "Thinking…" : speaking ? "Speaking — just talk to interrupt" : v.canListen ? "Tap the mic and speak" : "Voice input isn't available in this browser; type below")}
+        </p>
+        {speaking && <button className="btn btn-secondary btn-sm" onClick={v.interrupt}><Square className="h-3.5 w-3.5" /> Stop speaking</button>}
+        <p className="flex items-center gap-1 text-xs muted"><Volume2 className="h-3.5 w-3.5" />{v.elevenEnabled ? "Replies use the ElevenLabs voice" : "Replies use your browser's voice (ElevenLabs key not configured)"}</p>
+        {v.error && <p role="alert" className="rounded-xl bg-red-50 px-3 py-2 text-sm font-semibold text-red-800">{v.error}</p>}
+      </section>
+
+      <div className="space-y-4" aria-live="polite">
+        {v.entries.map((e) => e.who === "user" ? (
+          <div key={e.id} className="flex justify-end"><p className="max-w-[80%] rounded-2xl bg-brand-700 px-4 py-2.5 text-white">{e.text}</p></div>
+        ) : (
+          <div key={e.id} className="space-y-3">
+            <div className="max-w-[90%] rounded-2xl bg-cream-50 px-4 py-3 shadow-[var(--shadow-card)]">
+              <p>{e.text}</p>
+              {e.response && <Understood r={e.response} />}
+            </div>
+            {e.response && <Results r={e.response} />}
+          </div>
+        ))}
+        {v.pending && (
+          <div className="card border-saffron-500/50 bg-saffron-100 p-4" role="alertdialog" aria-label="Confirm action">
+            <p className="text-xs font-bold uppercase tracking-wide text-saffron-700">Say “yes” to confirm</p>
+            <p className="mt-1 font-semibold">{v.pending.prompt}</p>
+            <div className="mt-3 flex gap-2">
+              <button className="btn btn-primary" onClick={() => void v.send("yes")}><Check className="h-4 w-4" /> Yes</button>
+              {/^\d|×/.test(v.pending.prompt) && <button className="btn btn-secondary" onClick={() => void v.send("yes and share")}>Yes and share</button>}
+              <button className="btn btn-ghost" onClick={() => void v.send("no")}>No</button>
+            </div>
+          </div>
+        )}
+        {v.demoOtp && (
+          <div className="card flex items-center gap-3 p-4">
+            <KeyRound className="h-5 w-5 text-brand-700" />
+            <p className="text-sm">Demo code for {v.demoOtp.email}: <strong className="font-mono text-lg tracking-widest">{v.demoOtp.code}</strong>. Say “my code is …”.</p>
+          </div>
+        )}
+        <div ref={endRef} />
+      </div>
+
+      <form onSubmit={(e) => { e.preventDefault(); if (text.trim()) { void v.send(text); setText(""); } }} className="flex gap-2">
+        <label className="sr-only" htmlFor="voice-page-text">Type a request</label>
+        <input id="voice-page-text" className="input !rounded-full" maxLength={300} value={text} onChange={(e) => setText(e.target.value)} placeholder="Type instead, e.g. “cold brew under 500”" />
+        <button className="btn btn-primary" disabled={!text.trim()}><Send className="h-4 w-4" /> Send</button>
+      </form>
+
+      <section>
+        <h2 className="label mb-2">Try saying</h2>
+        <div className="flex flex-wrap gap-2">
+          {[...new Set(suggestions)].slice(0, 10).map((s) => (
+            <button key={s} className="rounded-full border border-cream-300 bg-cream-50 px-3 py-1.5 text-sm hover:border-brand-300 hover:bg-brand-50" onClick={() => void v.send(s)}>“{s}”</button>
           ))}
         </div>
-      )}
-      {res.ads && res.ads.length > 0 && <div className="space-y-3">{res.ads.slice(0, 2).map((ad) => <ProofCard key={ad.id} ad={ad} />)}</div>}
-      {res.posts && res.posts.length > 0 && <div className="grid gap-3 md:grid-cols-2">{res.posts.slice(0, 4).map((p) => <PostCard key={p.id} post={p} />)}</div>}
-
-      {a && (
-        <div className={`rounded-2xl border p-3 ${m.status === "pending" ? "border-brand-600 bg-brand-50" : "border-cream-300 bg-cream-50"}`}>
-          <div className="flex items-center gap-3">
-            <Img src={a.product.image_url} alt="" className="h-14 w-14 rounded-xl" />
-            <div className="min-w-0 flex-1">
-              <p className="truncate font-semibold">{a.qty} × {a.product.name}</p>
-              <p className="text-xs muted">{a.product.vendor.name} · {a.product.stock} in stock</p>
-            </div>
-            <span className="font-bold tabular-nums">{formatInr(a.total_inr)}</span>
-          </div>
-          {m.status === "pending" && a.type === "confirm_purchase" && (
-            <>
-              <label className="mt-3 flex gap-2 text-xs"><input type="checkbox" className="accent-brand-700" checked={share} onChange={(e) => setShare(e.target.checked)} /> Count anonymously in Sector 2 trends</label>
-              <div className="mt-3 flex gap-2">
-                <button className="btn btn-primary btn-sm flex-1" disabled={busy} onClick={onConfirm}>Confirm demo order</button>
-                <button className="btn btn-secondary btn-sm" disabled={busy} onClick={onCancel}>Cancel</button>
-              </div>
-            </>
-          )}
-          {a.type === "add_to_cart" && m.status !== "done" && (
-            <button className="btn btn-primary btn-sm mt-3 w-full" onClick={onAddToCart}><ShoppingBag className="h-3.5 w-3.5" /> Add to cart</button>
-          )}
-          {m.note && <p className={`mt-2 text-sm font-semibold ${m.status === "done" ? "text-brand-800" : "text-ink-500"}`}>{m.note}</p>}
-          {m.status === "done" && a.type === "confirm_purchase" && <Link to="/orders" className="mt-1 inline-block text-xs font-semibold text-brand-700 underline">View orders</Link>}
-        </div>
-      )}
-      {!signedIn && res.intent.intent === "buy_product" && <Link to="/login" state={{ from: "/voice" }} className="btn btn-primary btn-sm">Sign in to buy</Link>}
-
-      <button className="flex items-center gap-1 text-[11px] font-semibold text-ink-500 hover:text-ink-900" aria-expanded={showJson} onClick={() => setShowJson(!showJson)}>
-        <Braces className="h-3 w-3" /> How I understood this
-      </button>
-      {showJson && <pre className="overflow-x-auto rounded-xl bg-ink-900 p-3 text-[11px] text-cream-100">{JSON.stringify(res.intent, null, 2)}</pre>}
+        {!user && <p className="mt-3 text-sm muted">Browsing works for everyone. <Link to="/login" className="font-semibold text-brand-700 hover:underline">Sign in</Link> or say “sign in as the demo customer” to buy, review and post.</p>}
+      </section>
     </div>
+  );
+}
+
+function Results({ r }: { r: VoiceTurnResponse }) {
+  const d = r.data;
+  if (r.status === "needs_confirmation") return null;
+  return (
+    <>
+      {!!d.products?.length && <div className="grid grid-cols-2 gap-3 md:grid-cols-3">{d.products.slice(0, 6).map((p) => <ProductCard key={p.id} p={p} />)}</div>}
+      {!!d.ads?.length && <div className="grid gap-3 md:grid-cols-2">{d.ads.slice(0, 2).map((a) => <ProofCard key={a.id} ad={a} />)}</div>}
+      {!!d.posts?.length && <div className="grid gap-3 md:grid-cols-2">{d.posts.slice(0, 2).map((p) => <PostCard key={p.id} post={p} />)}</div>}
+      {!!d.vendors?.length && (
+        <ul className="grid gap-2 md:grid-cols-2">
+          {d.vendors.slice(0, 6).map((x) => (
+            <li key={x.id}><Link to={`/vendors/${x.id}`} className="card block p-3 hover:shadow-[var(--shadow-lift)]"><p className="font-semibold">{x.name}</p><p className="text-xs muted">{x.category} · {x.is_open_now ? "Open now" : "Closed"} · {x.opening_hours.open}–{x.opening_hours.close}</p></Link></li>
+          ))}
+        </ul>
+      )}
+      {!!d.reviews?.length && (
+        <ul className="space-y-2">
+          {d.reviews.slice(0, 3).map((x) => <li key={x.id} className="card p-3 text-sm"><strong>{x.author_name}</strong> · {x.rating}★ — “{x.text}”</li>)}
+        </ul>
+      )}
+      {!!d.facts?.length && (
+        <dl className="grid grid-cols-2 gap-2 md:grid-cols-3">
+          {d.facts.map((f) => <div key={f.label} className="card p-3"><dt className="label">{f.label}</dt><dd className="text-lg font-bold">{f.value}</dd></div>)}
+        </dl>
+      )}
+    </>
   );
 }

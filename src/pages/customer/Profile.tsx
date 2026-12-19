@@ -66,11 +66,12 @@ export default function Profile() {
         <button className="btn btn-primary" disabled={busy} onClick={() => save("/me/profile", { name, interests, budget_band: budget }, "Profile saved")}>Save profile</button>
       </section>
 
-      <section className="card p-5">
+      <section data-voice-target="privacy" className="card p-5">
         <h2 className="flex items-center gap-2 font-bold"><ShieldCheck className="h-5 w-5 text-brand-700" /> Privacy</h2>
         <div className="mt-2 divide-y divide-cream-200">
-          <Toggle label="Pre-tick “count in Sector 2 trends” at checkout" description="Purchases only count anonymously, toward totals shown once 3 or more neighbours buy. You still choose at every checkout." checked={user.privacy.share_purchases_to_feed} disabled={busy} onChange={(v) => setPrivacy("share_purchases_to_feed", v)} />
+          <Toggle label="Pre-tick “count in Sector 2 trends” at checkout" description="Shared purchases send neighbours a live alert and count toward totals shown once 3 or more buy. You still choose at every checkout." checked={user.privacy.share_purchases_to_feed} disabled={busy} onChange={(v) => setPrivacy("share_purchases_to_feed", v)} />
           <Toggle label="Show my first name on new posts" description="Otherwise your posts show “A neighbour in Sector 2”." checked={user.privacy.show_name_on_posts} disabled={busy} onChange={(v) => setPrivacy("show_name_on_posts", v)} />
+          <Toggle label="Show my first name in purchase alerts" description="Neighbours see “Priya N. just bought…” instead of “A neighbour in Sector 2 just bought…”. Turning it off hides your name on earlier alerts too." checked={Boolean(user.privacy.show_name_in_proof)} disabled={busy} onChange={(v) => setPrivacy("show_name_in_proof", v)} />
           <Toggle label="People Like Me recommendations" description="Use your interests, anonymously, to match products popular with similar neighbours." checked={user.privacy.allow_people_like_me} disabled={busy} onChange={(v) => setPrivacy("allow_people_like_me", v)} />
         </div>
       </section>

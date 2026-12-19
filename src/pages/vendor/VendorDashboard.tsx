@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { AlertTriangle, Clock, Eye, EyeOff, IndianRupee, Megaphone, MessageSquare, Package, Pencil, Plus, ShoppingCart, Star, TrendingUp, XCircle } from "lucide-react";
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { useAuth } from "../../hooks/useAuth";
@@ -29,10 +29,14 @@ interface Analytics {
   feedback: Array<ReviewView & { product_name: string }>;
 }
 type Tab = "overview" | "products" | "orders" | "feedback" | "shop";
+const TABS: Tab[] = ["overview", "products", "orders", "feedback", "shop"];
 
 export default function VendorDashboard() {
   const { vendor, refresh } = useAuth();
-  const [tab, setTab] = useState<Tab>("overview");
+  // The tab lives in the URL so voice commands ("open my products") can switch it.
+  const [params, setParams] = useSearchParams();
+  const tab: Tab = TABS.includes(params.get("tab") as Tab) ? (params.get("tab") as Tab) : "overview";
+  const setTab = (t: Tab) => setParams(t === "overview" ? {} : { tab: t }, { replace: true });
 
   if (!vendor) return <DashboardLayout title="Vendor dashboard"><EmptyState title="No shop registered" body="Register your shop to start selling." action={<Link to="/onboarding" className="btn btn-primary">Register shop</Link>} /></DashboardLayout>;
   if (vendor.approval_status !== "approved") return <PendingView vendor={vendor} onRefresh={refresh} />;
@@ -87,7 +91,7 @@ function Overview() {
         <StatTile label="Revenue (demo)" value={formatInr(t.revenue_inr)} hint={`${t.orders} completed orders · ${t.units} units`} icon={<IndianRupee className="h-4 w-4" />} />
         <StatTile label="Customers" value={t.distinct_customers} hint={`${t.cancelled_or_refunded} cancelled/refunded`} icon={<ShoppingCart className="h-4 w-4" />} />
         <StatTile label="Organic impressions" value={t.organic_impressions.toLocaleString("en-IN")} hint={`${t.live_cards} live community card${t.live_cards === 1 ? "" : "s"}`} icon={<Megaphone className="h-4 w-4" />} />
-        <StatTile label="Estimated ad value" value={formatInr(t.estimated_ad_value_inr)} hint={`At an assumed ₹${data.cpm_inr} CPM (illustrative)`} icon={<TrendingUp className="h-4 w-4" />} />
+        <div data-voice-target="ad-value" className="grid"><StatTile label="Estimated ad value" value={formatInr(t.estimated_ad_value_inr)} hint={`At an assumed ₹${data.cpm_inr} CPM (illustrative)`} icon={<TrendingUp className="h-4 w-4" />} /></div>
       </div>
       <DemoNote>Estimated advertising value = qualified organic impressions × assumed ₹{data.cpm_inr} CPM ÷ 1,000. It's an illustrative estimate of the exposure your organic cards received, not proven savings. A qualified impression is one signed-in customer seeing a card, counted once per day.</DemoNote>
 
@@ -182,7 +186,7 @@ function Products() {
   if (!data) return <Spinner />;
   return (
     <div className="space-y-4">
-      <div className="card flex flex-wrap items-center justify-between gap-3 p-4">
+      <div data-voice-target="auto-ads" className="card flex flex-wrap items-center justify-between gap-3 p-4">
         <div className="max-w-xl"><Toggle label="Automatic community cards" description="When 3 or more neighbours opt in to count their purchases, Vipani shows an anonymous “neighbours bought this” card in the community feed. Turn off to pause every card for your shop."
           checked={vendor!.auto_ads_enabled} onChange={async (v) => { try { await api("/vendor/ads", { method: "PATCH", body: { enabled: v } }); await refresh(); toast(v ? "Community cards enabled" : "Community cards paused"); } catch (e) { toast((e as ApiError).message, "error"); } }} /></div>
         <button className="btn btn-primary" onClick={() => setEditing({ category: vendor!.category, allow_auto_ads: true, is_visible: true, stock: 10 })}><Plus className="h-4 w-4" /> Add product</button>
@@ -195,7 +199,7 @@ function Products() {
             </thead>
             <tbody className="divide-y divide-cream-200">
               {data.map((p) => (
-                <tr key={p.id} className={p.is_visible ? "" : "opacity-60"}>
+                <tr key={p.id} data-voice-target={`vproduct-${p.id}`} className={p.is_visible ? "" : "opacity-60"}>
                   <td className="px-4 py-2.5"><div className="flex items-center gap-3"><Img src={p.image_url} alt="" className="h-10 w-10 rounded-lg" /><div><p className="font-semibold">{p.name}</p><p className="text-xs muted">{p.category} · {p.unit}</p></div></div></td>
                   <td className="px-2 text-right tabular-nums">{formatInr(p.price_inr)}</td>
                   <td className="px-2">

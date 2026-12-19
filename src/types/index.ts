@@ -21,6 +21,11 @@ export interface PrivacySettings {
   show_name_on_posts: boolean;
   /** Use my interests/budget for "People Like Me" recommendations. */
   allow_people_like_me: boolean;
+  /**
+   * Show my name ("Priya N.") in live order notifications to neighbours. Off by default:
+   * neighbours then see "A neighbour in Sector 2". Proof cards never show names either way.
+   */
+  show_name_in_proof?: boolean;
 }
 
 export interface User {
@@ -184,6 +189,63 @@ export interface FeedAd {
   updated_at: ISODate;
 }
 
+export type VoiceLogStatus =
+  | "success" | "needs_confirmation" | "confirmed" | "cancelled" | "denied" | "error" | "unrecognized";
+
+/** Audit trail of every voice command (transcripts are redacted for emails and codes). */
+export interface VoiceLog {
+  id: string;
+  user_id: string | null;
+  role: Role | "guest";
+  route: string;
+  transcript: string;
+  detected_intent: string;
+  status: VoiceLogStatus;
+  spoken_reply: string;
+  created_at: ISODate;
+}
+
+/**
+ * Live "order-as-ad" notification: one record per consented order, addressed to every
+ * locality user. Read/click state is kept per user for CTR analytics.
+ */
+export interface LocalityNotification {
+  id: string;
+  recipient_user_id: "all_locality_users";
+  locality_id: string;
+  type: "order_product_ad";
+  order_id: string;
+  product_id: string;
+  vendor_id: string;
+  /** Buyer's short name only when they opted in (privacy.show_name_in_proof), else "A neighbour in Sector 2". */
+  buyer_display_name: string;
+  product_title: string;
+  product_image_url: string | null;
+  price_inr: number;
+  message: string;
+  read_by_user_ids: string[];
+  clicked_by_user_ids: string[];
+  created_at: ISODate;
+}
+
+/** A notification as one user sees it (never exposes other users' ids). */
+export interface NotificationView {
+  id: string;
+  type: "order_product_ad";
+  order_id: string;
+  product_id: string;
+  vendor_id: string;
+  vendor_name: string;
+  buyer_display_name: string;
+  product_title: string;
+  product_image_url: string | null;
+  price_inr: number;
+  message: string;
+  read: boolean;
+  clicked: boolean;
+  created_at: ISODate;
+}
+
 export interface Session {
   id: string;
   /** SHA-256 of the cookie token. The raw token is never persisted. */
@@ -205,10 +267,12 @@ export interface Collections {
   ugc_posts: UgcPost[];
   feed_ads: FeedAd[];
   sessions: Session[];
+  voice_logs: VoiceLog[];
+  notifications: LocalityNotification[];
 }
 export type CollectionName = keyof Collections;
 export const COLLECTION_NAMES: CollectionName[] = [
-  "users", "localities", "vendors", "products", "orders", "reviews", "ugc_posts", "feed_ads", "sessions",
+  "users", "localities", "vendors", "products", "orders", "reviews", "ugc_posts", "feed_ads", "sessions", "voice_logs", "notifications",
 ];
 
 /* ---------- API view models (hydrated, never persisted) ---------- */
@@ -292,21 +356,49 @@ export interface VoiceIntent {
   language: "en" | "hi" | "kn";
 }
 
-export interface VoiceResponse {
-  transcript: string;
-  intent: VoiceIntent;
-  reply: string;
+/** Something the browser should do after a voice turn. Executed in order by the voice dock. */
+export type VoiceUiAction =
+  | { type: "navigate"; to: string }
+  | { type: "filter"; to: string }
+  | { type: "highlight"; target: string }
+  | { type: "toast"; message: string; tone?: "success" | "error" | "info" }
+  | { type: "modal"; modal: "confirm"; title: string; body: string }
+  | { type: "play_media"; url: string; caption: string; media_type: UgcMediaType }
+  | { type: "add_to_cart"; product: ProductCardView; qty: number }
+  | { type: "clear_cart" }
+  | { type: "auth_demo"; email: string }
+  | { type: "auth_request_otp"; email: string }
+  | { type: "auth_verify"; code: string }
+  | { type: "select_role"; role: "customer" | "vendor" }
+  | { type: "logout" }
+  | { type: "refresh" }
+  | { type: "stop" };
+
+export interface VoiceData {
   products?: ProductCardView[];
   vendors?: VendorSummary[];
   posts?: UgcPostView[];
   ads?: FeedAdView[];
   orders?: OrderView[];
-  /** For add_to_cart/buy/reorder the client must show a confirmation step. */
-  action?: {
-    type: "add_to_cart" | "confirm_purchase";
-    product: ProductCardView;
-    qty: number;
-    total_inr: number;
-    channel: OrderChannel;
-  };
+  reviews?: ReviewView[];
+  facts?: Array<{ label: string; value: string }>;
+  /** Structured filters understood from a shopping request. */
+  parsed?: VoiceIntent;
+}
+
+/** POST /api/voice/intent response. */
+export interface VoiceTurnResponse {
+  transcript: string;
+  language: "en" | "hi" | "kn";
+  intent: string;
+  status: VoiceLogStatus;
+  /** Short (≤ 2 sentences) reply, spoken through /api/voice/speak. */
+  spoken_reply: string;
+  ui_action: VoiceUiAction | null;
+  ui_actions: VoiceUiAction[];
+  data: VoiceData;
+  /** Present when the action waits for a spoken "yes". Echo the token back with the answer. */
+  confirmation?: { token: string; prompt: string; expires_at: ISODate };
+  /** True when JSON data changed (the client refreshes open views). */
+  mutated: boolean;
 }

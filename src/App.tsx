@@ -3,6 +3,10 @@ import { BrowserRouter, Navigate, Route, Routes, Link } from "react-router-dom";
 import { AuthProvider } from "./hooks/useAuth";
 import { CartProvider } from "./hooks/useCart";
 import { ToastProvider } from "./hooks/useToast";
+import { VoiceProvider } from "./hooks/useVoice";
+import { GlobalVoiceDock } from "./components/GlobalVoiceDock";
+import { NotificationProvider } from "./hooks/useNotifications";
+import { NotificationToasts } from "./components/NotificationCenter";
 import { CustomerLayout, RequireRole } from "./components/layout";
 import { EmptyState, Spinner } from "./components/ui";
 import Landing from "./pages/Landing";
@@ -23,6 +27,8 @@ import Voice from "./pages/customer/Voice";
 const Trending = lazy(() => import("./pages/customer/Trending"));
 const VendorDashboard = lazy(() => import("./pages/vendor/VendorDashboard"));
 const AdminDashboard = lazy(() => import("./pages/admin/AdminDashboard"));
+const KpiDashboard = lazy(() => import("./pages/admin/KpiDashboard"));
+const LocalityFeed = lazy(() => import("./pages/customer/LocalityFeed"));
 
 export default function App() {
   return (
@@ -30,6 +36,8 @@ export default function App() {
       <ToastProvider>
         <AuthProvider>
           <CartProvider>
+            <NotificationProvider>
+            <VoiceProvider>
             <Suspense fallback={<Spinner />}>
               <Routes>
                 <Route path="/" element={<Landing />} />
@@ -45,6 +53,7 @@ export default function App() {
                   <Route path="/vendors/:id" element={<VendorPage />} />
                   <Route path="/trending" element={<Trending />} />
                   <Route path="/community" element={<Community />} />
+                  <Route path="/locality/feed" element={<RequireRole roles={["customer"]}><LocalityFeed /></RequireRole>} />
                   <Route path="/voice" element={<Voice />} />
                   <Route path="/cart" element={<Cart />} />
                   <Route path="/orders" element={<RequireRole roles={["customer"]}><Orders /></RequireRole>} />
@@ -56,9 +65,16 @@ export default function App() {
 
                 <Route path="/vendor" element={<RequireRole roles={["vendor"]}><VendorDashboard /></RequireRole>} />
                 <Route path="/admin" element={<RequireRole roles={["admin"]}><AdminDashboard /></RequireRole>} />
+                {/* Shows an explicit access-denied state for non-admins (the API enforces the same rule). */}
+                <Route path="/admin/dashboard" element={<KpiDashboard />} />
                 <Route path="/index.html" element={<Navigate to="/" replace />} />
               </Routes>
             </Suspense>
+            {/* One persistent voice assistant across every route and role. */}
+            <GlobalVoiceDock />
+            <NotificationToasts />
+            </VoiceProvider>
+            </NotificationProvider>
           </CartProvider>
         </AuthProvider>
       </ToastProvider>

@@ -1,11 +1,11 @@
 [
   {
-    "id": "ses_ongynbapbr2e",
-    "token_hash": "a06dadf55e58a91d483b41760b128ebf410d2e538a6308fdc6622055a2bf3534",
+    "id": "ses_czkqjsk96lb4",
+    "token_hash": "91e934e1d1892152e7091b57efa601bdfde4fd05acd145342537630854f8bdf8",
     "user_id": "usr_c01",
-    "created_at": "2026-12-19T08:06:25.969Z",
-    "expires_at": "2026-12-20T08:06:25.969Z",
-    "last_seen_at": "2026-12-19T08:06:25.969Z",
+    "created_at": "2026-12-19T11:10:58.062Z",
+    "expires_at": "2026-12-20T11:10:58.062Z",
+    "last_seen_at": "2026-12-19T11:10:58.062Z",
     "revoked_at": null
   }
 ]

@@ -6,6 +6,7 @@ import type { FeedAdView } from "../types";
 import { DemoBanner, Logo } from "../components/layout";
 import { Img, LocalityPill } from "../components/ui";
 import { formatInr } from "../utils/catalog";
+import { VoiceHintChip } from "../components/VoiceHintChip";
 
 interface Stats { neighbours: number; approved_vendors: number; active_products: number; purchases_7d: number; live_proof_cards: number }
 
@@ -40,6 +41,7 @@ export default function Landing() {
             <Link to="/login" className="btn btn-primary !px-6 !py-3 text-base">Join your neighbourhood <ArrowRight className="h-4 w-4" /></Link>
             <Link to="/voice" className="btn btn-secondary !px-6 !py-3 text-base"><Mic className="h-4 w-4" /> Try voice shopping</Link>
           </div>
+          <VoiceHintChip className="mt-4" max={3} />
           {stats && (
             <dl className="mt-9 grid max-w-md grid-cols-3 gap-4">
               {[["Local shops", stats.approved_vendors], ["Products", stats.active_products], ["Purchases this week", stats.purchases_7d]].map(([k, v]) => (

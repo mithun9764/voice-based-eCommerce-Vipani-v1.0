@@ -27,6 +27,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => { void refresh(); }, [refresh]);
+  // Voice commands can change the profile (privacy, role): keep the session copy in step.
+  useEffect(() => {
+    const onChange = () => void refresh();
+    window.addEventListener("vipani:data-changed", onChange);
+    return () => window.removeEventListener("vipani:data-changed", onChange);
+  }, [refresh]);
 
   const logout = useCallback(async () => {
     await api("/auth/logout", { method: "POST" }).catch(() => undefined);

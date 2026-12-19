@@ -12,6 +12,7 @@ import { nowIso, requireActor, requireRole, type Actor, type ProcessorContext } 
 import type { AdUpdate, FeedAdProcessor } from "./FeedAdProcessor";
 import { Hydrator, takeSnapshot } from "./hydrate";
 import { isActivePurchase } from "./proof";
+import type { NotificationProcessor } from "./NotificationProcessor";
 
 export interface CheckoutItem { product_id: unknown; qty: unknown }
 export interface CheckoutOptions {
@@ -32,6 +33,9 @@ const KEY_RE = /^[A-Za-z0-9:_-]{8,100}$/;
 const CUSTOMER_CANCEL_WINDOW_MS = 24 * 3600_000;
 
 export class OrderProcessor {
+  /** Wired by the container; emits live order-as-ad notifications for shared orders. */
+  notifications?: NotificationProcessor;
+
   constructor(private ctx: ProcessorContext, private feedAds: FeedAdProcessor) {}
 
   /** Spec signature: one product. Delegates to checkout() so both paths share every rule. */
@@ -68,7 +72,7 @@ export class OrderProcessor {
     const baseKey = opts.idempotency_key;
     const shareToFeed = opts.share_to_feed;
 
-    return this.ctx.store.transaction(["users", "products", "vendors", "orders", "feed_ads"], (d) => {
+    return this.ctx.store.transaction(["users", "products", "vendors", "orders", "feed_ads", "notifications"], (d) => {
       const user = d.users.find((u) => u.id === a.id);
       if (!user || user.role !== "customer" || user.status !== "active") throw forbidden("Only active customer accounts can place orders.");
       if (!user.onboarding_complete || user.locality_id !== this.ctx.settings.localityId) {
@@ -115,6 +119,7 @@ export class OrderProcessor {
       const adUpdates = created
         .map((o) => this.feedAds.createAutoPurchaseAd(d, o))
         .filter((x): x is AdUpdate => Boolean(x));
+      for (const o of created) this.notifications?.createForOrder(d, o);
       return { orders: created, duplicate: false, total_inr: created.reduce((s, o) => s + o.total_inr, 0), ad_updates: adUpdates };
     });
   }

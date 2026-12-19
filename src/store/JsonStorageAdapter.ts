@@ -69,7 +69,7 @@ export class JsonStorageAdapter {
     } else if (missing.length) {
       const seed = this.loadSeed();
       const partial: Partial<Collections> = {};
-      for (const n of missing) (partial as any)[n] = n === "sessions" ? [] : seed[n];
+      for (const n of missing) (partial as any)[n] = (n === "sessions" || n === "voice_logs") ? [] : seed[n];
       this.applySync(partial);
     }
     for (const n of COLLECTION_NAMES) {
@@ -257,7 +257,7 @@ export class JsonStorageAdapter {
     const out = {} as Collections;
     for (const n of COLLECTION_NAMES) {
       const f = path.join(this.seedDir, `${n}.json`);
-      const data = n === "sessions" || !fs.existsSync(f) ? [] : JSON.parse(fs.readFileSync(f, "utf8"));
+      const data = (n === "sessions" || n === "voice_logs") || !fs.existsSync(f) ? [] : JSON.parse(fs.readFileSync(f, "utf8"));
       (out as any)[n] = shiftTimestamps(data, delta);
     }
     return out;

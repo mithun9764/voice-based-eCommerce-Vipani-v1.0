@@ -14,8 +14,8 @@
     "is_illustrative": false,
     "moderation_status": "visible",
     "is_demo": true,
-    "created_at": "2026-12-18T15:48:43.680Z",
-    "updated_at": "2026-12-18T15:48:43.680Z"
+    "created_at": "2026-12-18T18:30:33.115Z",
+    "updated_at": "2026-12-18T18:30:33.115Z"
   },
   {
     "id": "rev_s02",
@@ -32,8 +32,8 @@
     "is_illustrative": false,
     "moderation_status": "visible",
     "is_demo": true,
-    "created_at": "2026-12-17T17:48:43.680Z",
-    "updated_at": "2026-12-17T17:48:43.680Z"
+    "created_at": "2026-12-17T20:30:33.115Z",
+    "updated_at": "2026-12-17T20:30:33.115Z"
   },
   {
     "id": "rev_s03",
@@ -50,8 +50,8 @@
     "is_illustrative": false,
     "moderation_status": "visible",
     "is_demo": true,
-    "created_at": "2026-12-19T01:48:43.680Z",
-    "updated_at": "2026-12-19T01:48:43.680Z"
+    "created_at": "2026-12-19T04:30:33.115Z",
+    "updated_at": "2026-12-19T04:30:33.115Z"
   },
   {
     "id": "rev_s04",
@@ -68,8 +68,8 @@
     "is_illustrative": false,
     "moderation_status": "visible",
     "is_demo": true,
-    "created_at": "2026-12-16T14:48:43.680Z",
-    "updated_at": "2026-12-16T14:48:43.680Z"
+    "created_at": "2026-12-16T17:30:33.115Z",
+    "updated_at": "2026-12-16T17:30:33.115Z"
   },
   {
     "id": "rev_s05",
@@ -88,8 +88,8 @@
     "is_illustrative": false,
     "moderation_status": "visible",
     "is_demo": true,
-    "created_at": "2026-12-18T13:48:43.680Z",
-    "updated_at": "2026-12-18T13:48:43.680Z"
+    "created_at": "2026-12-18T16:30:33.115Z",
+    "updated_at": "2026-12-18T16:30:33.115Z"
   },
   {
     "id": "rev_s06",
@@ -108,8 +108,8 @@
     "is_illustrative": false,
     "moderation_status": "visible",
     "is_demo": true,
-    "created_at": "2026-12-18T21:48:43.680Z",
-    "updated_at": "2026-12-18T21:48:43.680Z"
+    "created_at": "2026-12-19T00:30:33.115Z",
+    "updated_at": "2026-12-19T00:30:33.115Z"
   },
   {
     "id": "rev_s07",
@@ -126,8 +126,8 @@
     "is_illustrative": false,
     "moderation_status": "visible",
     "is_demo": true,
-    "created_at": "2026-12-17T12:48:43.680Z",
-    "updated_at": "2026-12-17T12:48:43.680Z"
+    "created_at": "2026-12-17T15:30:33.115Z",
+    "updated_at": "2026-12-17T15:30:33.115Z"
   },
   {
     "id": "rev_s08",
@@ -144,8 +144,8 @@
     "is_illustrative": false,
     "moderation_status": "visible",
     "is_demo": true,
-    "created_at": "2026-12-18T09:48:43.680Z",
-    "updated_at": "2026-12-18T09:48:43.680Z"
+    "created_at": "2026-12-18T12:30:33.115Z",
+    "updated_at": "2026-12-18T12:30:33.115Z"
   },
   {
     "id": "rev_s09",
@@ -162,8 +162,8 @@
     "is_illustrative": false,
     "moderation_status": "visible",
     "is_demo": true,
-    "created_at": "2026-12-19T15:48:43.680Z",
-    "updated_at": "2026-12-19T15:48:43.680Z"
+    "created_at": "2026-12-19T18:30:33.115Z",
+    "updated_at": "2026-12-19T18:30:33.115Z"
   },
   {
     "id": "rev_s10",
@@ -182,13 +182,13 @@
       "rating": 4,
       "text": "(Illustrative Day 30 sample) Still grippy after a month of daily use; straps have softened nicely.",
       "photo_urls": [],
-      "created_at": "2026-12-19T06:48:43.680Z"
+      "created_at": "2026-12-19T09:30:33.115Z"
     },
     "is_illustrative": true,
     "moderation_status": "visible",
     "is_demo": true,
-    "created_at": "2026-12-18T19:48:43.680Z",
-    "updated_at": "2026-12-18T19:48:43.680Z"
+    "created_at": "2026-12-18T22:30:33.115Z",
+    "updated_at": "2026-12-18T22:30:33.115Z"
   },
   {
     "id": "rev_s11",
@@ -205,8 +205,8 @@
     "is_illustrative": false,
     "moderation_status": "visible",
     "is_demo": true,
-    "created_at": "2026-12-17T03:48:43.680Z",
-    "updated_at": "2026-12-17T03:48:43.680Z"
+    "created_at": "2026-12-17T06:30:33.115Z",
+    "updated_at": "2026-12-17T06:30:33.115Z"
   },
   {
     "id": "rev_s12",
@@ -223,12 +223,66 @@
       "rating": 5,
       "text": "(Illustrative Day 30 sample) 120 km in and the cushioning still feels new.",
       "photo_urls": [],
-      "created_at": "2026-12-18T01:48:43.680Z"
+      "created_at": "2026-12-18T04:30:33.115Z"
     },
     "is_illustrative": true,
     "moderation_status": "visible",
     "is_demo": true,
-    "created_at": "2026-12-09T07:48:43.680Z",
-    "updated_at": "2026-12-09T07:48:43.680Z"
+    "created_at": "2026-12-09T10:30:33.115Z",
+    "updated_at": "2026-12-09T10:30:33.115Z"
+  },
+  {
+    "id": "rev_s13",
+    "order_id": "ord_s17",
+    "product_id": "prd_earbuds",
+    "vendor_id": "ven_tech",
+    "user_id": "usr_c12",
+    "rating": 3,
+    "text": "Fine for calls, but the battery lasts about 4 hours, not the 6 on the box.",
+    "photo_urls": [],
+    "recommends": false,
+    "is_verified_purchase": true,
+    "follow_up": null,
+    "is_illustrative": false,
+    "moderation_status": "visible",
+    "is_demo": true,
+    "created_at": "2026-12-14T08:30:33.115Z",
+    "updated_at": "2026-12-14T08:30:33.115Z"
+  },
+  {
+    "id": "rev_s14",
+    "order_id": "ord_s23",
+    "product_id": "prd_mouse",
+    "vendor_id": "ven_tech",
+    "user_id": "usr_c09",
+    "rating": 2,
+    "text": "The scroll wheel started squeaking within a week. Shop offered a swap.",
+    "photo_urls": [],
+    "recommends": false,
+    "is_verified_purchase": true,
+    "follow_up": null,
+    "is_illustrative": false,
+    "moderation_status": "visible",
+    "is_demo": true,
+    "created_at": "2026-12-19T00:30:33.115Z",
+    "updated_at": "2026-12-19T00:30:33.115Z"
+  },
+  {
+    "id": "rev_s15",
+    "order_id": "ord_s24",
+    "product_id": "prd_apples",
+    "vendor_id": "ven_fresh",
+    "user_id": "usr_c09",
+    "rating": 3,
+    "text": "Crisp apples, though two in the pack were bruised.",
+    "photo_urls": [],
+    "recommends": false,
+    "is_verified_purchase": true,
+    "follow_up": null,
+    "is_illustrative": false,
+    "moderation_status": "visible",
+    "is_demo": true,
+    "created_at": "2026-12-10T00:30:33.115Z",
+    "updated_at": "2026-12-10T00:30:33.115Z"
   }
 ]

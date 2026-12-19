@@ -12,6 +12,11 @@ export interface Settings {
   sessionTtlHours: number;
   maxQtyPerOrder: number;
   otpTtlMinutes: number;
+  /** n-th order growth: default share of organic exposure that converts (admin simulator slider). */
+  conversionFactor: number;
+  /** Illustrative paid-ads funnel used to estimate "traditional ad spend" (percent). */
+  paidCtrPct: number;
+  paidCvrPct: number;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -22,6 +27,9 @@ export const DEFAULT_SETTINGS: Settings = {
   sessionTtlHours: 24,
   maxQtyPerOrder: 10,
   otpTtlMinutes: 10,
+  conversionFactor: 0.15,
+  paidCtrPct: 1,
+  paidCvrPct: 2,
 };
 
 export interface ProcessorContext {

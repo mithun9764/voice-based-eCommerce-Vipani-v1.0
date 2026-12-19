@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link, useSearchParams } from "react-router-dom";
 import { useNavigate } from "react-router-dom";
 import { Ban, Check, CheckCircle2, Eye, EyeOff, Megaphone, MessageSquare, Package, RefreshCcw, RotateCcw, ShoppingCart, Store, Users, X } from "lucide-react";
 import { useApi } from "../../hooks/useAsync";
@@ -19,22 +20,27 @@ interface Metrics {
   organic_ads: { total: number; live: number; blocked: number; qualified_impressions: number; estimated_value_inr: number };
   sessions: { active: number };
 }
-type Tab = "overview" | "approvals" | "catalogue" | "moderation" | "users" | "reset";
+type Tab = "overview" | "approvals" | "catalogue" | "moderation" | "users" | "voice" | "reset";
+const TABS: Tab[] = ["overview", "approvals", "catalogue", "moderation", "users", "voice", "reset"];
 
 export default function AdminDashboard() {
-  const [tab, setTab] = useState<Tab>("overview");
+  // The tab lives in the URL so voice commands ("open moderation") can switch it.
+  const [params, setParams] = useSearchParams();
+  const tab: Tab = TABS.includes(params.get("tab") as Tab) ? (params.get("tab") as Tab) : "overview";
+  const setTab = (t: Tab) => setParams(t === "overview" ? {} : { tab: t }, { replace: true });
   const metrics = useApi<Metrics>("/admin/metrics");
   return (
-    <DashboardLayout title="Platform admin" subtitle="HSR Layout Sector 2 · every count below comes from saved records"
+    <DashboardLayout title="Platform admin" subtitle={<>HSR Layout Sector 2 · every count below comes from saved records · <Link to="/admin/dashboard" className="font-semibold text-brand-800 underline">Open KPI dashboard →</Link></>}
       nav={<Tabs<Tab> value={tab} onChange={(t) => { setTab(t); void metrics.reload(); }} tabs={[
         { id: "overview", label: "Overview" }, { id: "approvals", label: "Vendor approvals", count: metrics.data?.vendors.pending },
-        { id: "catalogue", label: "Vendors & products" }, { id: "moderation", label: "Moderation" }, { id: "users", label: "Users" }, { id: "reset", label: "Reset demo" },
+        { id: "catalogue", label: "Vendors & products" }, { id: "moderation", label: "Moderation" }, { id: "users", label: "Users" }, { id: "voice", label: "Voice logs" }, { id: "reset", label: "Reset demo" },
       ]} />}>
       {tab === "overview" && (metrics.error ? <ErrorState error={metrics.error} onRetry={metrics.reload} /> : metrics.data ? <Overview m={metrics.data} /> : <Spinner />)}
       {tab === "approvals" && <Approvals onChange={metrics.reload} />}
       {tab === "catalogue" && <Catalogue />}
       {tab === "moderation" && <Moderation />}
       {tab === "users" && <UsersTab />}
+      {tab === "voice" && <VoiceLogs />}
       {tab === "reset" && <Reset />}
     </DashboardLayout>
   );
@@ -169,8 +175,8 @@ function Moderation() {
             <thead className="border-b border-cream-200 bg-cream-100 text-left text-xs uppercase text-ink-500"><tr><th className="px-4 py-2">Card</th><th className="px-2 text-right">Buyers (7d)</th><th className="px-2 text-right">Impressions</th><th className="px-2">State</th><th className="px-2">Updated</th><th className="px-4" /></tr></thead>
             <tbody className="divide-y divide-cream-200">
               {ads.data.map((a) => (
-                <tr key={a.id}>
-                  <td className="px-4 py-2.5"><span className="font-semibold">{a.product_name}</span><br /><span className="text-xs muted">{a.vendor_name} · {a.source_order_ids.length} source orders</span></td>
+                <tr key={a.id} data-voice-target={`adrow-${a.id}`}>
+                  <td className="px-4 py-2.5"><span className="font-semibold">{a.product_name}</span> <span className="font-mono text-xs muted">{a.id}</span><br /><span className="text-xs muted">{a.vendor_name} · {a.source_order_ids.length} source orders</span></td>
                   <td className="px-2 text-right tabular-nums">{a.buyer_count_7d}</td>
                   <td className="px-2 text-right tabular-nums">{a.qualified_impressions}</td>
                   <td className="px-2">
@@ -272,6 +278,68 @@ function Reset() {
           nav("/login");
         } catch (e) { toast((e as ApiError).message, "error"); setBusy(false); }
       }}><RotateCcw className="h-4 w-4" /> {busy ? "Resetting…" : "Reset all demo data"}</button>
+    </div>
+  );
+}
+
+interface VoiceLogRow {
+  id: string; user_id: string | null; role: string; route: string; transcript: string;
+  detected_intent: string; status: string; spoken_reply: string; created_at: string;
+}
+const STATUS_STYLE: Record<string, string> = {
+  success: "bg-brand-50 text-brand-800", confirmed: "bg-brand-100 text-brand-900", needs_confirmation: "bg-saffron-100 text-saffron-700",
+  cancelled: "bg-cream-200 text-ink-700", denied: "bg-red-50 text-red-800", error: "bg-red-50 text-red-800", unrecognized: "bg-cream-200 text-ink-500",
+};
+
+/** Audit trail of voice commands (transcripts are redacted on the server). */
+function VoiceLogs() {
+  const [status, setStatus] = useState("");
+  const [role, setRole] = useState("");
+  const q = new URLSearchParams({ limit: "300", ...(status ? { status } : {}), ...(role ? { role } : {}) });
+  const logs = useApi<{ logs: VoiceLogRow[]; stats: { total: number; by_status: Record<string, number> } }>(`/admin/voice-logs?${q}`);
+  if (logs.error) return <ErrorState error={logs.error} onRetry={logs.reload} />;
+  if (!logs.data) return <Spinner />;
+  const s = logs.data.stats.by_status;
+  return (
+    <div className="space-y-4">
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <StatTile label="Voice commands" value={logs.data.stats.total} hint="All time, capped at 1,000" />
+        <StatTile label="Completed" value={(s.success ?? 0) + (s.confirmed ?? 0)} hint={`${s.confirmed ?? 0} after a spoken “yes”`} />
+        <StatTile label="Denied by role" value={s.denied ?? 0} hint={`${s.cancelled ?? 0} cancelled by the speaker`} />
+        <StatTile label="Not understood" value={s.unrecognized ?? 0} hint={`${s.error ?? 0} errors`} />
+      </div>
+      <div className="flex flex-wrap gap-2">
+        <select aria-label="Filter by status" className="input !w-auto !py-1.5 text-sm" value={status} onChange={(e) => setStatus(e.target.value)}>
+          <option value="">All statuses</option>
+          {Object.keys(STATUS_STYLE).map((k) => <option key={k} value={k}>{k.replace("_", " ")}</option>)}
+        </select>
+        <select aria-label="Filter by role" className="input !w-auto !py-1.5 text-sm" value={role} onChange={(e) => setRole(e.target.value)}>
+          <option value="">All roles</option>
+          {["guest", "customer", "vendor", "admin"].map((r) => <option key={r} value={r}>{r}</option>)}
+        </select>
+        <button className="btn btn-secondary btn-sm" onClick={() => void logs.reload()}><RefreshCcw className="h-3.5 w-3.5" /> Refresh</button>
+      </div>
+      {!logs.data.logs.length ? <EmptyState title="No voice commands yet" body="Commands spoken through the voice dock appear here." /> : (
+        <div className="card overflow-x-auto">
+          <table className="w-full min-w-[880px] text-sm">
+            <thead className="border-b border-cream-200 bg-cream-100 text-left text-xs uppercase text-ink-500">
+              <tr><th className="px-4 py-2">When</th><th className="px-2">Who</th><th className="px-2">Said</th><th className="px-2">Intent</th><th className="px-2">Status</th><th className="px-4">Reply</th></tr>
+            </thead>
+            <tbody className="divide-y divide-cream-200 align-top">
+              {logs.data.logs.map((l) => (
+                <tr key={l.id}>
+                  <td className="whitespace-nowrap px-4 py-2.5 text-xs muted">{timeAgo(l.created_at)}<br /><span className="font-mono">{l.route}</span></td>
+                  <td className="px-2 py-2.5 text-xs"><span className="font-semibold capitalize">{l.role}</span><br /><span className="font-mono muted">{l.user_id ?? "—"}</span></td>
+                  <td className="max-w-[16rem] px-2 py-2.5">“{l.transcript}”</td>
+                  <td className="px-2 py-2.5 font-mono text-xs">{l.detected_intent}</td>
+                  <td className="px-2 py-2.5"><span className={`badge ${STATUS_STYLE[l.status] ?? ""}`}>{l.status.replace("_", " ")}</span></td>
+                  <td className="max-w-[20rem] px-4 py-2.5 text-xs text-ink-700">{l.spoken_reply}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
     </div>
   );
 }

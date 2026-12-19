@@ -19,6 +19,7 @@ const DEFAULT_PRIVACY: PrivacySettings = {
   share_purchases_to_feed: false,
   show_name_on_posts: false,
   allow_people_like_me: false,
+  show_name_in_proof: false,
 };
 export const INTEREST_OPTIONS = [
   "Fresh groceries", "Home essentials", "Footwear", "Coffee & snacks", "Organic living", "Gadgets",

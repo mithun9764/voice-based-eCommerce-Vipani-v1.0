@@ -11,7 +11,6 @@
  */
 import type { Collections, FeedAd, FeedAdView, FeedItem, Order } from "../types";
 import { badRequest, forbidden, notFound } from "../utils/errors";
-import { newId } from "../utils/ids";
 import { DAY_MS, toIst } from "../utils/time";
 import { nowIso, requireActor, requireRole, type Actor, type ProcessorContext } from "./context";
 import { Hydrator, takeSnapshot } from "./hydrate";
@@ -50,7 +49,7 @@ export class FeedAdProcessor {
       }
       const at = now.toISOString();
       ad = {
-        id: newId("ad"), locality_id: this.ctx.settings.localityId, product_id: product.id, vendor_id: product.vendor_id,
+        id: nextAdId(d.feed_ads), locality_id: this.ctx.settings.localityId, product_id: product.id, vendor_id: product.vendor_id,
         ad_type: "organic_purchase_proof", buyer_count_7d: 0, is_eligible: false, moderation_status: "active",
         moderation_note: null, qualified_impressions: 0, source_order_ids: [], impression_keys: [], created_at: at, updated_at: at,
       };
@@ -197,4 +196,10 @@ export class FeedAdProcessor {
   assertNotAdmin(actor: Actor) {
     if (actor.role === "admin") throw forbidden();
   }
+}
+
+/** Short, sequential card ids ("ad_104") so admins can say them out loud. */
+export function nextAdId(ads: FeedAd[]): string {
+  const max = ads.reduce((m, a) => Math.max(m, Number(/^ad_(\d+)$/.exec(a.id)?.[1] ?? 0)), 100);
+  return `ad_${max + 1}`;
 }

@@ -7,6 +7,11 @@ import { rateLimit } from "../middleware/security";
 export function commerceRoutes(c: Container) {
   const r = Router();
 
+  /* ----- locality order-as-ad notifications (any signed-in locality member) ----- */
+  r.get("/notifications", requireAuth, (req, res) => res.json(c.notifications.listForUser(mustActor(req), { limit: Number(req.query.limit) || undefined, since: req.query.since })));
+  r.post("/notifications/read", requireAuth, async (req, res) => res.json(await c.notifications.markRead(mustActor(req), req.body?.ids)));
+  r.post("/notifications/:id/click", requireAuth, async (req, res) => res.json(await c.notifications.markClicked(mustActor(req), String(req.params.id))));
+
   /* ----- orders ----- */
   r.post("/orders/checkout", requireRoles("customer"), rateLimit({ windowMs: 60_000, max: 30 }), async (req, res) => {
     const b = req.body ?? {};

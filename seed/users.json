@@ -11,7 +11,8 @@
     "privacy": {
       "share_purchases_to_feed": false,
       "show_name_on_posts": false,
-      "allow_people_like_me": false
+      "allow_people_like_me": false,
+      "show_name_in_proof": false
     },
     "onboarding_complete": true,
     "vendor_id": null,
@@ -32,7 +33,8 @@
     "privacy": {
       "share_purchases_to_feed": false,
       "show_name_on_posts": false,
-      "allow_people_like_me": false
+      "allow_people_like_me": false,
+      "show_name_in_proof": false
     },
     "onboarding_complete": true,
     "vendor_id": "ven_fresh",
@@ -53,7 +55,8 @@
     "privacy": {
       "share_purchases_to_feed": false,
       "show_name_on_posts": false,
-      "allow_people_like_me": false
+      "allow_people_like_me": false,
+      "show_name_in_proof": false
     },
     "onboarding_complete": true,
     "vendor_id": "ven_home",
@@ -74,7 +77,8 @@
     "privacy": {
       "share_purchases_to_feed": false,
       "show_name_on_posts": false,
-      "allow_people_like_me": false
+      "allow_people_like_me": false,
+      "show_name_in_proof": false
     },
     "onboarding_complete": true,
     "vendor_id": "ven_foot",
@@ -95,7 +99,8 @@
     "privacy": {
       "share_purchases_to_feed": false,
       "show_name_on_posts": false,
-      "allow_people_like_me": false
+      "allow_people_like_me": false,
+      "show_name_in_proof": false
     },
     "onboarding_complete": true,
     "vendor_id": "ven_brew",
@@ -116,7 +121,8 @@
     "privacy": {
       "share_purchases_to_feed": false,
       "show_name_on_posts": false,
-      "allow_people_like_me": false
+      "allow_people_like_me": false,
+      "show_name_in_proof": false
     },
     "onboarding_complete": true,
     "vendor_id": "ven_green",
@@ -137,7 +143,8 @@
     "privacy": {
       "share_purchases_to_feed": false,
       "show_name_on_posts": false,
-      "allow_people_like_me": false
+      "allow_people_like_me": false,
+      "show_name_in_proof": false
     },
     "onboarding_complete": true,
     "vendor_id": "ven_tech",
@@ -158,7 +165,8 @@
     "privacy": {
       "share_purchases_to_feed": false,
       "show_name_on_posts": false,
-      "allow_people_like_me": false
+      "allow_people_like_me": false,
+      "show_name_in_proof": false
     },
     "onboarding_complete": true,
     "vendor_id": "ven_stat",
@@ -183,7 +191,8 @@
     "privacy": {
       "share_purchases_to_feed": false,
       "show_name_on_posts": true,
-      "allow_people_like_me": true
+      "allow_people_like_me": true,
+      "show_name_in_proof": false
     },
     "onboarding_complete": true,
     "vendor_id": null,
@@ -208,7 +217,8 @@
     "privacy": {
       "share_purchases_to_feed": true,
       "show_name_on_posts": true,
-      "allow_people_like_me": true
+      "allow_people_like_me": true,
+      "show_name_in_proof": true
     },
     "onboarding_complete": true,
     "vendor_id": null,
@@ -233,7 +243,8 @@
     "privacy": {
       "share_purchases_to_feed": true,
       "show_name_on_posts": true,
-      "allow_people_like_me": true
+      "allow_people_like_me": true,
+      "show_name_in_proof": true
     },
     "onboarding_complete": true,
     "vendor_id": null,
@@ -258,7 +269,8 @@
     "privacy": {
       "share_purchases_to_feed": true,
       "show_name_on_posts": false,
-      "allow_people_like_me": true
+      "allow_people_like_me": true,
+      "show_name_in_proof": false
     },
     "onboarding_complete": true,
     "vendor_id": null,
@@ -283,7 +295,8 @@
     "privacy": {
       "share_purchases_to_feed": true,
       "show_name_on_posts": true,
-      "allow_people_like_me": false
+      "allow_people_like_me": false,
+      "show_name_in_proof": false
     },
     "onboarding_complete": true,
     "vendor_id": null,
@@ -308,7 +321,8 @@
     "privacy": {
       "share_purchases_to_feed": true,
       "show_name_on_posts": true,
-      "allow_people_like_me": true
+      "allow_people_like_me": true,
+      "show_name_in_proof": false
     },
     "onboarding_complete": true,
     "vendor_id": null,
@@ -333,7 +347,8 @@
     "privacy": {
       "share_purchases_to_feed": true,
       "show_name_on_posts": true,
-      "allow_people_like_me": true
+      "allow_people_like_me": true,
+      "show_name_in_proof": true
     },
     "onboarding_complete": true,
     "vendor_id": null,
@@ -358,7 +373,8 @@
     "privacy": {
       "share_purchases_to_feed": true,
       "show_name_on_posts": false,
-      "allow_people_like_me": true
+      "allow_people_like_me": true,
+      "show_name_in_proof": false
     },
     "onboarding_complete": true,
     "vendor_id": null,
@@ -383,7 +399,8 @@
     "privacy": {
       "share_purchases_to_feed": false,
       "show_name_on_posts": true,
-      "allow_people_like_me": false
+      "allow_people_like_me": false,
+      "show_name_in_proof": false
     },
     "onboarding_complete": true,
     "vendor_id": null,
@@ -408,7 +425,8 @@
     "privacy": {
       "share_purchases_to_feed": true,
       "show_name_on_posts": true,
-      "allow_people_like_me": true
+      "allow_people_like_me": true,
+      "show_name_in_proof": false
     },
     "onboarding_complete": true,
     "vendor_id": null,
@@ -433,7 +451,8 @@
     "privacy": {
       "share_purchases_to_feed": true,
       "show_name_on_posts": true,
-      "allow_people_like_me": true
+      "allow_people_like_me": true,
+      "show_name_in_proof": true
     },
     "onboarding_complete": true,
     "vendor_id": null,
@@ -458,7 +477,8 @@
     "privacy": {
       "share_purchases_to_feed": true,
       "show_name_on_posts": false,
-      "allow_people_like_me": true
+      "allow_people_like_me": true,
+      "show_name_in_proof": false
     },
     "onboarding_complete": true,
     "vendor_id": null,

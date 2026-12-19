@@ -6,6 +6,8 @@ import { homePathFor, useAuth } from "../hooks/useAuth";
 import { useCart } from "../hooks/useCart";
 import { Avatar, LocalityPill, Spinner } from "./ui";
 import { DEMO_DISCLAIMER } from "../utils/catalog";
+import { VoiceHintChip } from "./VoiceHintChip";
+import { NotificationBell } from "./NotificationCenter";
 
 export function Logo({ light = false }: { light?: boolean }) {
   return (
@@ -56,12 +58,13 @@ export function CustomerLayout() {
             </label>
           </form>
           <nav className="hidden items-center gap-1 lg:flex" aria-label="Main">
-            {[{ to: "/trending", label: "Trending" }, { to: "/vendors", label: "Shops" }, { to: "/community", label: "Community" }].map((n) => (
+            {[{ to: "/trending", label: "Trending" }, { to: "/vendors", label: "Shops" }, { to: "/community", label: "Community" }, ...(user?.role === "customer" ? [{ to: "/locality/feed", label: "Live" }] : [])].map((n) => (
               <NavLink key={n.to} to={n.to} className={({ isActive }) => `btn btn-ghost btn-sm ${isActive ? "!bg-cream-200 !text-ink-900" : ""}`}>{n.label}</NavLink>
             ))}
           </nav>
           <div className="ml-auto flex items-center gap-1 md:ml-0">
             <Link to="/voice" className="btn btn-ghost !p-2 md:hidden" aria-label="Voice assistant"><Mic className="h-5 w-5" /></Link>
+            <NotificationBell />
             <Link to="/cart" className="btn btn-ghost relative !p-2" aria-label={`Cart, ${cart.count} items`}>
               <ShoppingBag className="h-5 w-5" />
               {cart.count > 0 && <span className="absolute -right-0.5 -top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-brand-700 px-1 text-[10px] font-bold text-white">{cart.count}</span>}
@@ -77,6 +80,7 @@ export function CustomerLayout() {
       </header>
 
       <main className="mx-auto max-w-6xl px-4 py-5">
+        <VoiceHintChip className="mb-4" />
         <Outlet />
       </main>
 
@@ -122,6 +126,7 @@ export function DashboardLayout({ title, subtitle, nav, children }: {
           <div>
             <h1 className="text-2xl font-bold md:text-3xl">{title}</h1>
             {subtitle && <div className="mt-1 text-sm muted">{subtitle}</div>}
+            <VoiceHintChip className="mt-2" />
           </div>
           {nav}
         </div>

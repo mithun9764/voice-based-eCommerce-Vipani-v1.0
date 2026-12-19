@@ -6,6 +6,7 @@ import { homePathFor, useAuth } from "../hooks/useAuth";
 import type { User, Vendor } from "../types";
 import { DemoBanner, Logo } from "../components/layout";
 import { DemoNote, Field, LocalityPill } from "../components/ui";
+import { VoiceHintChip } from "../components/VoiceHintChip";
 
 const DEMO_ACCOUNTS = [
   { group: "Customers", icon: UserRound, items: [
@@ -64,6 +65,7 @@ export default function Login() {
           <h1 className="mt-8 text-3xl font-extrabold">Sign in to your neighbourhood</h1>
           <p className="mt-2 text-ink-700">New here? The same steps create your account.</p>
           <div className="mt-4"><LocalityPill /></div>
+          <VoiceHintChip className="mt-3" />
 
           <div className="card mt-6 p-5">
             {step === "email" ? (

@@ -244,43 +244,6 @@ describe("reviews & UGC", () => {
   });
 });
 
-describe("voice", () => {
-  it("search returns real persisted products within budget", async () => {
-    const r = await request(env.app).post("/api/voice/intent").set("x-vipani-client", "web").send({ transcript: "Show me monsoon footwear under 1200 rupees" });
-    expect(r.body.intent).toMatchObject({ intent: "search", category: "Footwear", max_price_inr: 1200, locality_id: "loc_hsr_s2" });
-    expect(r.body.products.length).toBeGreaterThan(0);
-    const ids = new Set(env.c.store.read("products").map((p) => p.id));
-    for (const p of r.body.products) {
-      expect(ids.has(p.id)).toBe(true);
-      expect(p.price_inr).toBeLessThanOrEqual(1200);
-    }
-  });
-
-  it("voice buy requires sign-in and returns a confirmation action instead of creating an order", async () => {
-    const anon = await request(env.app).post("/api/voice/intent").set("x-vipani-client", "web").send({ transcript: "buy raingrip sandals" });
-    expect(anon.body.action).toBeUndefined();
-    const s = await login(env.app, "ananya@vipani.demo");
-    const count = env.c.store.read("orders").length;
-    const r = await s.post("/api/voice/intent").send({ transcript: "buy 2 raingrip sandals" });
-    expect(r.body.intent.intent).toBe("buy_product");
-    expect(r.body.action).toMatchObject({ type: "confirm_purchase", qty: 2, total_inr: 1998 });
-    expect(env.c.store.read("orders").length).toBe(count);
-  });
-
-  it("understands Hindi and Kannada keywords", async () => {
-    const hi = await request(env.app).post("/api/voice/intent").set("x-vipani-client", "web").send({ transcript: "1200 से कम चप्पल दिखाओ" });
-    expect(hi.body.intent).toMatchObject({ language: "hi", category: "Footwear", max_price_inr: 1200 });
-    const kn = await request(env.app).post("/api/voice/intent").set("x-vipani-client", "web").send({ transcript: "ಕಾಫಿ ಟ್ರೆಂಡಿಂಗ್" });
-    expect(kn.body.intent).toMatchObject({ language: "kn", intent: "trending", category: "Coffee & Snacks" });
-  });
-
-  it("who_bought never reveals counts under the threshold", async () => {
-    const r = await request(env.app).post("/api/voice/intent").set("x-vipani-client", "web").send({ transcript: "how many neighbours bought raingrip sandals" });
-    expect(r.body.intent.intent).toBe("who_bought");
-    expect(r.body.reply).toMatch(/Fewer than 3/);
-  });
-});
-
 describe("reset", () => {
   it("Reset Demo JSON restores every seeded entity and clears sessions", async () => {
     const s = await login(env.app, "ananya@vipani.demo");

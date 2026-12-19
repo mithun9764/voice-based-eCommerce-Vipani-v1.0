@@ -61,7 +61,7 @@ export default function Orders() {
                         <p className="mt-1 font-bold tabular-nums">{formatInr(o.total_inr)}</p>
                       </div>
                     </div>
-                    <p className="mt-1 text-xs muted">{o.share_to_feed && active ? "Counted anonymously in Sector 2 trends" : "Private: not counted in trends"}</p>
+                    <p className="mt-1 text-xs muted">{o.share_to_feed && active ? "Shared with Sector 2 (live alert + trends)" : "Private: not counted in trends"}</p>
                   </div>
                 </div>
                 <div className="mt-3 flex flex-wrap gap-2 border-t border-cream-200 pt-3">
@@ -111,7 +111,7 @@ export function ReorderModal({ order, onClose, onDone }: { order: OrderView; onC
         <div className="flex-1"><p className="font-semibold">{order.product?.name}</p><p className="text-xs muted">{order.vendor_name} · {formatInr(price)} each</p></div>
         <QtyStepper value={qty} onChange={setQty} max={Math.max(1, Math.min(10, order.product?.stock ?? 1))} />
       </div>
-      <label className="mt-4 flex gap-2 text-sm"><input type="checkbox" className="accent-brand-700" checked={share} onChange={(e) => setShare(e.target.checked)} /> Count this purchase anonymously in Sector 2 trends</label>
+      <label className="mt-4 flex gap-2 text-sm"><input type="checkbox" className="accent-brand-700" checked={share} onChange={(e) => setShare(e.target.checked)} /> Share this purchase with Sector 2 (live neighbour alert + trends)</label>
       {err && <p role="alert" className="mt-3 rounded-xl bg-red-50 px-3 py-2 text-sm font-semibold text-red-800">{err}</p>}
     </Modal>
   );

@@ -1,6 +1,6 @@
 [
   {
-    "id": "ad_x077l8edyv35",
+    "id": "ad_101",
     "locality_id": "loc_hsr_s2",
     "product_id": "prd_coldbrew",
     "vendor_id": "ven_brew",
@@ -18,21 +18,21 @@
       "ord_s05"
     ],
     "impression_keys": [
-      "usr_c01:ad_x077l8edyv35:2026-12-18",
-      "usr_c02:ad_x077l8edyv35:2026-12-18",
-      "usr_c03:ad_x077l8edyv35:2026-12-18",
-      "usr_c04:ad_x077l8edyv35:2026-12-18",
-      "usr_c05:ad_x077l8edyv35:2026-12-18",
-      "usr_c06:ad_x077l8edyv35:2026-12-18",
-      "usr_c07:ad_x077l8edyv35:2026-12-18",
-      "usr_c08:ad_x077l8edyv35:2026-12-18",
-      "usr_c09:ad_x077l8edyv35:2026-12-18"
+      "usr_c01:ad_101:2026-12-18",
+      "usr_c02:ad_101:2026-12-18",
+      "usr_c03:ad_101:2026-12-18",
+      "usr_c04:ad_101:2026-12-18",
+      "usr_c05:ad_101:2026-12-18",
+      "usr_c06:ad_101:2026-12-18",
+      "usr_c07:ad_101:2026-12-18",
+      "usr_c08:ad_101:2026-12-18",
+      "usr_c09:ad_101:2026-12-18"
     ],
     "created_at": "2026-12-19T06:30:00.000Z",
     "updated_at": "2026-12-19T06:30:00.000Z"
   },
   {
-    "id": "ad_m1dj5xnxfbio",
+    "id": "ad_102",
     "locality_id": "loc_hsr_s2",
     "product_id": "prd_milk",
     "vendor_id": "ven_fresh",
@@ -48,19 +48,19 @@
       "ord_s08"
     ],
     "impression_keys": [
-      "usr_c01:ad_m1dj5xnxfbio:2026-12-18",
-      "usr_c02:ad_m1dj5xnxfbio:2026-12-18",
-      "usr_c03:ad_m1dj5xnxfbio:2026-12-18",
-      "usr_c04:ad_m1dj5xnxfbio:2026-12-18",
-      "usr_c05:ad_m1dj5xnxfbio:2026-12-18",
-      "usr_c06:ad_m1dj5xnxfbio:2026-12-18",
-      "usr_c07:ad_m1dj5xnxfbio:2026-12-18"
+      "usr_c01:ad_102:2026-12-18",
+      "usr_c02:ad_102:2026-12-18",
+      "usr_c03:ad_102:2026-12-18",
+      "usr_c04:ad_102:2026-12-18",
+      "usr_c05:ad_102:2026-12-18",
+      "usr_c06:ad_102:2026-12-18",
+      "usr_c07:ad_102:2026-12-18"
     ],
     "created_at": "2026-12-19T06:30:00.000Z",
     "updated_at": "2026-12-19T06:30:00.000Z"
   },
   {
-    "id": "ad_qaesgwasi4hm",
+    "id": "ad_103",
     "locality_id": "loc_hsr_s2",
     "product_id": "prd_beans",
     "vendor_id": "ven_brew",
@@ -76,18 +76,18 @@
       "ord_s11"
     ],
     "impression_keys": [
-      "usr_c01:ad_qaesgwasi4hm:2026-12-18",
-      "usr_c02:ad_qaesgwasi4hm:2026-12-18",
-      "usr_c03:ad_qaesgwasi4hm:2026-12-18",
-      "usr_c04:ad_qaesgwasi4hm:2026-12-18",
-      "usr_c05:ad_qaesgwasi4hm:2026-12-18",
-      "usr_c06:ad_qaesgwasi4hm:2026-12-18"
+      "usr_c01:ad_103:2026-12-18",
+      "usr_c02:ad_103:2026-12-18",
+      "usr_c03:ad_103:2026-12-18",
+      "usr_c04:ad_103:2026-12-18",
+      "usr_c05:ad_103:2026-12-18",
+      "usr_c06:ad_103:2026-12-18"
     ],
     "created_at": "2026-12-19T06:30:00.000Z",
     "updated_at": "2026-12-19T06:30:00.000Z"
   },
   {
-    "id": "ad_7ezkzpgfoi6a",
+    "id": "ad_104",
     "locality_id": "loc_hsr_s2",
     "product_id": "prd_fruitbox",
     "vendor_id": "ven_green",
@@ -103,18 +103,18 @@
       "ord_s14"
     ],
     "impression_keys": [
-      "usr_c01:ad_7ezkzpgfoi6a:2026-12-18",
-      "usr_c02:ad_7ezkzpgfoi6a:2026-12-18",
-      "usr_c03:ad_7ezkzpgfoi6a:2026-12-18",
-      "usr_c04:ad_7ezkzpgfoi6a:2026-12-18",
-      "usr_c05:ad_7ezkzpgfoi6a:2026-12-18",
-      "usr_c06:ad_7ezkzpgfoi6a:2026-12-18"
+      "usr_c01:ad_104:2026-12-18",
+      "usr_c02:ad_104:2026-12-18",
+      "usr_c03:ad_104:2026-12-18",
+      "usr_c04:ad_104:2026-12-18",
+      "usr_c05:ad_104:2026-12-18",
+      "usr_c06:ad_104:2026-12-18"
     ],
     "created_at": "2026-12-19T06:30:00.000Z",
     "updated_at": "2026-12-19T06:30:00.000Z"
   },
   {
-    "id": "ad_u9zftau6knwk",
+    "id": "ad_105",
     "locality_id": "loc_hsr_s2",
     "product_id": "prd_earbuds",
     "vendor_id": "ven_tech",
@@ -130,17 +130,17 @@
       "ord_s17"
     ],
     "impression_keys": [
-      "usr_c01:ad_u9zftau6knwk:2026-12-18",
-      "usr_c02:ad_u9zftau6knwk:2026-12-18",
-      "usr_c03:ad_u9zftau6knwk:2026-12-18",
-      "usr_c04:ad_u9zftau6knwk:2026-12-18",
-      "usr_c05:ad_u9zftau6knwk:2026-12-18"
+      "usr_c01:ad_105:2026-12-18",
+      "usr_c02:ad_105:2026-12-18",
+      "usr_c03:ad_105:2026-12-18",
+      "usr_c04:ad_105:2026-12-18",
+      "usr_c05:ad_105:2026-12-18"
     ],
     "created_at": "2026-12-19T06:30:00.000Z",
     "updated_at": "2026-12-19T06:30:00.000Z"
   },
   {
-    "id": "ad_xo3txmsxbsah",
+    "id": "ad_106",
     "locality_id": "loc_hsr_s2",
     "product_id": "prd_spray",
     "vendor_id": "ven_home",
@@ -156,16 +156,16 @@
       "ord_s20"
     ],
     "impression_keys": [
-      "usr_c01:ad_xo3txmsxbsah:2026-12-18",
-      "usr_c02:ad_xo3txmsxbsah:2026-12-18",
-      "usr_c03:ad_xo3txmsxbsah:2026-12-18",
-      "usr_c04:ad_xo3txmsxbsah:2026-12-18"
+      "usr_c01:ad_106:2026-12-18",
+      "usr_c02:ad_106:2026-12-18",
+      "usr_c03:ad_106:2026-12-18",
+      "usr_c04:ad_106:2026-12-18"
     ],
     "created_at": "2026-12-19T06:30:00.000Z",
     "updated_at": "2026-12-19T06:30:00.000Z"
   },
   {
-    "id": "ad_097edhjermfa",
+    "id": "ad_107",
     "locality_id": "loc_hsr_s2",
     "product_id": "prd_raingrip",
     "vendor_id": "ven_foot",

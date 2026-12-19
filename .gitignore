@@ -1,6 +1,8 @@
 node_modules
 dist
 .env
+.env.local
+.env.*.local
 uploads/*
 !uploads/.gitkeep
 json/.journal*
